@@ -77,10 +77,13 @@ export const AuthPage = ({ onLogin }) => {
         );
 
         if (user && !session) {
-          showToast("Berhasil terdaftar! Silakan cek email Anda.", "success");
+          showToast(
+            "Pendaftaran Berhasil! Silakan cek Gmail Anda untuk verifikasi.",
+            "success",
+          );
           // Email confirmation enabled, session is null
           setSuccess(
-            "✅ Registration successful! Please check your email (including spam folder) and click the confirmation link. After confirming, you can login here.",
+            "✅ Pendaftaran berhasil! Silakan cek Gmail Anda (termasuk folder spam) dan klik link konfirmasi. Setelah verifikasi, Anda dapat login di sini.",
           );
           setIsLogin(true); // Switch to login view
           // Clear form
