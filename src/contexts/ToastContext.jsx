@@ -1,34 +1,33 @@
-import React, { createContext, useContext, useState, useCallback } from "react";
-import { Toast } from "../components/atoms/Toast";
+import { createContext, useContext, useCallback } from "react";
+import PropTypes from "prop-types";
+import toast from "react-hot-toast";
 
 const ToastContext = createContext(null);
 
 export const ToastProvider = ({ children }) => {
-  const [toasts, setToasts] = useState([]);
-
   const showToast = useCallback((message, type = "info", duration = 3000) => {
-    const id = Date.now();
-    setToasts((prev) => [...prev, { id, message, type, duration }]);
-  }, []);
+    const options = { duration };
 
-  const removeToast = useCallback((id) => {
-    setToasts((prev) => prev.filter((toast) => toast.id !== id));
+    switch (type) {
+      case "success":
+        toast.success(message, options);
+        break;
+      case "error":
+        toast.error(message, options);
+        break;
+      case "warning":
+        toast.error(message, { ...options, icon: "⚠️" });
+        break;
+      case "info":
+      default:
+        toast(message, options);
+        break;
+    }
   }, []);
 
   return (
     <ToastContext.Provider value={{ showToast }}>
       {children}
-      <div className="fixed bottom-6 right-6 z-[100] flex flex-col gap-3 pointer-events-none">
-        {toasts.map((toast) => (
-          <Toast
-            key={toast.id}
-            message={toast.message}
-            type={toast.type}
-            duration={toast.duration}
-            onClose={() => removeToast(toast.id)}
-          />
-        ))}
-      </div>
     </ToastContext.Provider>
   );
 };
@@ -39,4 +38,8 @@ export const useToast = () => {
     throw new Error("useToast must be used within a ToastProvider");
   }
   return context;
+};
+
+ToastProvider.propTypes = {
+  children: PropTypes.node.isRequired,
 };

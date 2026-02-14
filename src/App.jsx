@@ -5,6 +5,7 @@ import { userStorage } from "./utils/storage";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { ToastProvider } from "./contexts/ToastContext";
 import { PomodoroProvider } from "./contexts/PomodoroContext";
+import { Toaster } from "react-hot-toast";
 import { useNotifications } from "./hooks/useNotifications";
 import "./index.css";
 
@@ -88,6 +89,30 @@ function App() {
             onSelectTask={handleSelectTask}
             onClearInitialTask={handleClearInitialTask}
             onBack={handleBackToDashboard}
+          />
+          <Toaster
+            position="top-center"
+            toastOptions={{
+              className:
+                "dark:bg-[#303030] dark:text-white dark:border-[#404040]",
+              style: {
+                borderRadius: "12px",
+                background: "#fff",
+                color: "#333",
+              },
+              success: {
+                duration: 4000,
+                theme: {
+                  primary: "#10b981",
+                },
+              },
+              error: {
+                duration: 4000,
+                theme: {
+                  primary: "#ef4444",
+                },
+              },
+            }}
           />
         </PomodoroProvider>
       </ToastProvider>
