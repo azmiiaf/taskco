@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import PropTypes from "prop-types";
-import { Modal, Checklist, ConfirmModal, MemberList } from "../molecules";
+import { Modal, Checklist, MemberList } from "../molecules";
 import { Button, Input, Select, Badge } from "../atoms";
 import { CommentSection } from "../organisms";
 import { taskStorage } from "../../utils/storage";
@@ -18,7 +18,6 @@ export const TaskDetailModal = ({
 }) => {
   const { showToast } = useToast();
   const [editMode, setEditMode] = useState(false);
-  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
   const [memberProfiles, setMemberProfiles] = useState([]);
   const [formData, setFormData] = useState({
     title: task.title,
@@ -110,13 +109,7 @@ export const TaskDetailModal = ({
   };
 
   const handleDelete = () => {
-    setIsConfirmOpen(true);
-  };
-
-  const handleConfirmDelete = () => {
     onDelete(task.id);
-    onClose();
-    showToast("Task deleted", "info");
   };
 
   const statusOptions = [
@@ -589,16 +582,6 @@ export const TaskDetailModal = ({
           </div>
         </div>
       </div>
-
-      <ConfirmModal
-        isOpen={isConfirmOpen}
-        onClose={() => setIsConfirmOpen(false)}
-        onConfirm={handleConfirmDelete}
-        title="Delete Task"
-        message="Are you sure you want to delete this task? This action cannot be undone."
-        confirmText="Delete"
-        isDanger={true}
-      />
     </Modal>
   );
 };

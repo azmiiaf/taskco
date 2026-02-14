@@ -134,6 +134,20 @@ export const userStorage = {
   logout: async () => {
     await supabase.auth.signOut();
   },
+  resetPasswordForEmail: async (email) => {
+    const { data, error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/auth`,
+    });
+    if (error) throw error;
+    return data;
+  },
+  updatePassword: async (newPassword) => {
+    const { data, error } = await supabase.auth.updateUser({
+      password: newPassword,
+    });
+    if (error) throw error;
+    return data;
+  },
   create: async (userData) => {
     // Used by AuthPage for local legacy.
     // In Supabase, 'signup' does this.

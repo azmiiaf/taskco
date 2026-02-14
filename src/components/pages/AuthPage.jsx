@@ -1,22 +1,46 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import { Input } from "../atoms";
 import { userStorage, initializeDemoData } from "../../utils/storage";
 import { useToast } from "../../contexts/ToastContext";
 
-export const AuthPage = ({ onLogin }) => {
+export const AuthPage = ({ onLogin, isRecovery, onRecoveryComplete }) => {
   const { showToast } = useToast();
   const [isLogin, setIsLogin] = useState(true);
+  const [isResetMode, setIsResetMode] = useState(false);
+  const [isUpdateMode, setIsUpdateMode] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     password: "",
+    confirmPassword: "",
     avatar: "#5865F2", // Default to Discord Blurple
   });
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
   const [emailHistory, setEmailHistory] = useState([]);
+
+  // Detect recovery mode from URL hash or prop
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (
+      isRecovery ||
+      (hash &&
+        (hash.includes("type=recovery") || hash.includes("access_token=")))
+    ) {
+      setIsUpdateMode(true);
+      setIsLogin(false);
+      setIsResetMode(false);
+      // Small delay to ensure toast shows after rendering
+      setTimeout(() => {
+        showToast(
+          "Tautan diverifikasi! Silakan buat kata sandi baru.",
+          "success",
+        );
+      }, 100);
+    }
+  }, [isRecovery, showToast]);
 
   // Load email history from localStorage
   useEffect(() => {
@@ -41,7 +65,7 @@ export const AuthPage = ({ onLogin }) => {
   };
 
   // Initialize demo data on mount
-  React.useEffect(() => {
+  useEffect(() => {
     initializeDemoData();
   }, []);
 
@@ -52,19 +76,44 @@ export const AuthPage = ({ onLogin }) => {
     setLoading(true);
 
     try {
-      if (isLogin) {
+      if (isUpdateMode) {
+        // Validation for password confirmation
+        if (formData.password !== formData.confirmPassword) {
+          throw new Error("Password dan konfirmasi password tidak cocok!");
+        }
+        if (formData.password.length < 6) {
+          throw new Error("Password minimal harus 6 karakter.");
+        }
+
+        // Update password logic (returning from email link)
+        await userStorage.updatePassword(formData.password);
+        showToast("Kata sandi berhasil diperbarui! Silakan login.", "success");
+        setIsUpdateMode(false);
+        setIsLogin(true);
+        setFormData({ ...formData, password: "", confirmPassword: "" });
+        if (onRecoveryComplete) onRecoveryComplete();
+      } else if (isResetMode) {
+        // Request reset password logic
+        await userStorage.resetPasswordForEmail(formData.email);
+        showToast("Tautan reset terkirim! Periksa Gmail Anda.", "success");
+        setSuccess(
+          "✅ Tautan reset telah dikirim ke email Anda. Periksa juga folder spam.",
+        );
+        setIsResetMode(false);
+        setIsLogin(true);
+      } else if (isLogin) {
         // Login logic
         const user = await userStorage.login(formData.email, formData.password);
         if (user) {
           saveEmailToHistory(formData.email);
           onLogin(user);
-          showToast(`Welcome back, ${user.name || "User"}!`, "success");
+          showToast("Login Berhasil!", "success");
         } else {
-          showToast("Invalid email or password", "error");
+          showToast("Login Gagal: Email atau password salah.", "error");
         }
       } else {
         // Register logic
-        showToast("Silahkan verify akun di gmail...", "info");
+        showToast("Sedang mendaftarkan akun...", "info");
         // userStorage.signup returns { user, session }
         const { user, session } = await userStorage.signup(
           formData.email,
@@ -100,18 +149,7 @@ export const AuthPage = ({ onLogin }) => {
       }
     } catch (err) {
       console.error("Auth error:", err);
-      let msg = err.message || "Authentication failed. Please try again.";
-      if (err.message?.includes("Email not confirmed")) {
-        msg =
-          "Please confirm your email first. Check your inbox for the verification link.";
-      } else if (err.message?.includes("Invalid login credentials")) {
-        msg =
-          formData.email.toLowerCase().trim() === "john@gdsc.com"
-            ? "Akun demo ini (john@gdsc.com) belum terdaftar. Silakan klik tombol '⚡ Register Demo Account' di bawah untuk mendaftarkannya terlebih dahulu."
-            : "Invalid email or password. Make sure you've confirmed your email.";
-      } else if (err.message?.includes("email rate limit")) {
-        msg = "Too many attempts. Please wait a few minutes and try again.";
-      }
+      const msg = err.message || "Authentication failed. Please try again.";
       setError(msg);
       showToast(msg, "error");
     } finally {
@@ -163,16 +201,41 @@ export const AuthPage = ({ onLogin }) => {
           {/* Header */}
           <div className="text-center mb-10">
             <h2 className="text-2xl sm:text-4xl font-bold text-white mb-3">
-              {isLogin ? "Welcome Back" : "Create Account"}
+              {isUpdateMode
+                ? "New Password"
+                : isResetMode
+                  ? "Reset Password"
+                  : isLogin
+                    ? "Welcome Back"
+                    : "Create Account"}
             </h2>
             <p className="text-gray-400 text-xs sm:text-sm">
-              {isLogin ? (
+              {isUpdateMode ? (
+                "Set a secure new password for your account."
+              ) : isResetMode ? (
+                <>
+                  Remember your password?{" "}
+                  <button
+                    onClick={() => {
+                      setIsResetMode(false);
+                      setIsLogin(true);
+                      setError("");
+                      setSuccess("");
+                    }}
+                    className="text-white font-semibold hover:text-blue-300 transition-colors"
+                  >
+                    Sign in
+                  </button>
+                </>
+              ) : isLogin ? (
                 <>
                   Don&apos;t have an account?{" "}
                   <button
                     onClick={() => {
                       setIsLogin(false);
+                      setIsResetMode(false);
                       setError("");
+                      setSuccess("");
                     }}
                     className="text-white font-semibold hover:text-blue-300 transition-colors"
                   >
@@ -185,7 +248,9 @@ export const AuthPage = ({ onLogin }) => {
                   <button
                     onClick={() => {
                       setIsLogin(true);
+                      setIsResetMode(false);
                       setError("");
+                      setSuccess("");
                     }}
                     className="text-white font-semibold hover:text-blue-300 transition-colors"
                   >
@@ -198,7 +263,7 @@ export const AuthPage = ({ onLogin }) => {
 
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-6">
-            {!isLogin && (
+            {!isLogin && !isResetMode && !isUpdateMode && (
               <>
                 <Input
                   label="Full Name"
@@ -256,53 +321,80 @@ export const AuthPage = ({ onLogin }) => {
               </>
             )}
 
-            <Input
-              label={isLogin ? "Email address" : "Email"}
-              type="email"
-              placeholder="you@example.com"
-              value={formData.email}
-              onChange={(e) =>
-                setFormData({ ...formData, email: e.target.value })
-              }
-              list="email-history"
-              isDark
-              required
-            />
-            {/* Email autocomplete datalist */}
-            <datalist id="email-history">
-              {emailHistory.map((email, index) => (
-                <option key={index} value={email} />
-              ))}
-            </datalist>
+            {!isUpdateMode && (
+              <>
+                <Input
+                  label={isLogin || isResetMode ? "Email address" : "Email"}
+                  type="email"
+                  placeholder="you@example.com"
+                  value={formData.email}
+                  onChange={(e) =>
+                    setFormData({ ...formData, email: e.target.value })
+                  }
+                  list="email-history"
+                  isDark
+                  required
+                />
+                <datalist id="email-history">
+                  {emailHistory.map((email, index) => (
+                    <option key={index} value={email} />
+                  ))}
+                </datalist>
+              </>
+            )}
 
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <label className="block text-sm font-semibold text-gray-300">
-                  Password
-                </label>
-                {isLogin && (
-                  <a
-                    href="#"
-                    className="text-sm text-gray-400 hover:text-gray-300 font-medium"
-                  >
-                    Forgot?
-                  </a>
-                )}
+            {!isResetMode && (
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <label className="block text-sm font-semibold text-gray-300">
+                    {isUpdateMode ? "New Password" : "Password"}
+                  </label>
+                  {isLogin && !isUpdateMode && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsResetMode(true);
+                        setIsLogin(false);
+                        setError("");
+                        setSuccess("");
+                      }}
+                      className="text-sm text-gray-400 hover:text-gray-300 font-medium cursor-pointer"
+                    >
+                      Forgot?
+                    </button>
+                  )}
+                </div>
+                <Input
+                  type="password"
+                  placeholder={
+                    isUpdateMode ? "Min 6 characters" : "Enter your password"
+                  }
+                  value={formData.password}
+                  onChange={(e) =>
+                    setFormData({ ...formData, password: e.target.value })
+                  }
+                  isDark
+                  required
+                />
               </div>
+            )}
+
+            {isUpdateMode && (
               <Input
+                label="Confirm New Password"
                 type="password"
-                placeholder="Enter your password"
-                value={formData.password}
+                placeholder="Repeat your new password"
+                value={formData.confirmPassword}
                 onChange={(e) =>
-                  setFormData({ ...formData, password: e.target.value })
+                  setFormData({ ...formData, confirmPassword: e.target.value })
                 }
                 isDark
                 required
               />
-            </div>
+            )}
 
             {success && (
-              <div className="flex items-start gap-3 bg-green-900/30 border border-green-800 text-green-300 px-4 py-3 rounded-xl">
+              <div className="flex items-start gap-3 bg-green-900/30 border border-green-800 text-green-300 px-4 py-3 rounded-xl animate-in fade-in slide-in-from-top-2 duration-300">
                 <svg
                   className="w-5 h-5 shrink-0 mt-0.5"
                   fill="none"
@@ -321,7 +413,7 @@ export const AuthPage = ({ onLogin }) => {
             )}
 
             {error && (
-              <div className="flex items-start gap-3 bg-red-900/30 border border-red-800 text-red-300 px-4 py-3 rounded-xl">
+              <div className="flex items-start gap-3 bg-red-900/30 border border-red-800 text-red-300 px-4 py-3 rounded-xl animate-in fade-in slide-in-from-top-2 duration-300">
                 <svg
                   className="w-5 h-5 shrink-0 mt-0.5"
                   fill="none"
@@ -344,54 +436,17 @@ export const AuthPage = ({ onLogin }) => {
               disabled={loading}
               className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg shadow-sm hover:shadow-md transition-all transform hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none mt-10"
             >
-              {loading ? "Signing in..." : isLogin ? "Login" : "Sign up"}
+              {loading
+                ? "Processing..."
+                : isUpdateMode
+                  ? "Update Password"
+                  : isResetMode
+                    ? "Send Reset Link"
+                    : isLogin
+                      ? "Login"
+                      : "Sign up"}
             </button>
           </form>
-
-          {/* Demo Credentials */}
-          {isLogin && (
-            <div className="mt-10 pt-8 border-t border-gray-800">
-              <div className="flex items-center justify-between mb-4">
-                <p className="text-xs text-gray-500 font-semibold uppercase tracking-wider">
-                  Demo Credentials
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsLogin(false);
-                    setFormData({
-                      ...formData,
-                      email: "john@gdsc.com",
-                      password: "password123",
-                      name: "John GDSC",
-                    });
-                    showToast(
-                      "Form diisi! Sekarang klik 'Sign Up' untuk mendaftar.",
-                      "info",
-                    );
-                  }}
-                  className="text-[10px] text-blue-400 hover:text-blue-300 font-bold uppercase tracking-tight border border-blue-900/50 px-2 py-1 rounded bg-blue-900/20 transition-all"
-                >
-                  ⚡ Register Demo Account
-                </button>
-              </div>
-              <div className="space-y-3 text-xs">
-                <div className="flex justify-between items-center bg-gray-800/50 px-4 py-3 rounded-lg">
-                  <span className="text-gray-400 font-medium">Email:</span>
-                  <code className="text-gray-300 font-mono">john@gdsc.com</code>
-                </div>
-                <div className="flex justify-between items-center bg-gray-800/50 px-4 py-3 rounded-lg">
-                  <span className="text-gray-400 font-medium">Pass:</span>
-                  <code className="text-gray-300 font-mono">password123</code>
-                </div>
-              </div>
-              <p className="mt-4 text-[10px] text-gray-500 text-center leading-relaxed">
-                <span className="text-blue-500 font-bold">INFO:</span> Anda
-                harus mendaftar (Sign Up) terlebih dahulu sebelum bisa login
-                dengan akun di atas.
-              </p>
-            </div>
-          )}
         </div>
 
         {/* Footer */}
@@ -404,4 +459,6 @@ export const AuthPage = ({ onLogin }) => {
 };
 AuthPage.propTypes = {
   onLogin: PropTypes.func.isRequired,
+  isRecovery: PropTypes.bool,
+  onRecoveryComplete: PropTypes.func,
 };

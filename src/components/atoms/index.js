@@ -8,5 +8,5 @@ export { Avatar } from "./Avatar";
 export { Card } from "./Card";
 export { Loading } from "./Loading";
 export { ChecklistItem } from "./ChecklistItem";
-export { Toast } from "./Toast";
+export { SplitText } from "./SplitText";
 export * from "./Icons";

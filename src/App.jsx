@@ -14,6 +14,18 @@ function App() {
   const [selectedWorkspace, setSelectedWorkspace] = useState(null);
   const [initialTaskId, setInitialTaskId] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [isRecoveryFlow, setIsRecoveryFlow] = useState(false);
+
+  // Detect recovery flow
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (
+      hash &&
+      (hash.includes("type=recovery") || hash.includes("access_token="))
+    ) {
+      setIsRecoveryFlow(true);
+    }
+  }, []);
 
   useEffect(() => {
     const checkAuth = async () => {
@@ -89,6 +101,8 @@ function App() {
             onSelectTask={handleSelectTask}
             onClearInitialTask={handleClearInitialTask}
             onBack={handleBackToDashboard}
+            isRecoveryFlow={isRecoveryFlow}
+            setIsRecoveryFlow={setIsRecoveryFlow}
           />
           <Toaster
             position="top-center"
@@ -131,12 +145,21 @@ function AppContent({
   onSelectTask,
   onClearInitialTask,
   onBack,
+  isRecoveryFlow,
+  setIsRecoveryFlow,
 }) {
   // Now this is inside ToastProvider!
   useNotifications(currentUser);
 
-  if (!currentUser) {
-    return <AuthPage onLogin={onLogin} />;
+  // If in recovery flow, MUST show AuthPage to allow password update
+  if (isRecoveryFlow || !currentUser) {
+    return (
+      <AuthPage
+        onLogin={onLogin}
+        isRecovery={isRecoveryFlow}
+        onRecoveryComplete={() => setIsRecoveryFlow(false)}
+      />
+    );
   }
 
   if (selectedWorkspace) {
@@ -172,6 +195,8 @@ AppContent.propTypes = {
   onSelectTask: PropTypes.func.isRequired,
   onClearInitialTask: PropTypes.func.isRequired,
   onBack: PropTypes.func.isRequired,
+  isRecoveryFlow: PropTypes.bool.isRequired,
+  setIsRecoveryFlow: PropTypes.func.isRequired,
 };
 
 export default App;
