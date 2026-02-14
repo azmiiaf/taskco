@@ -1,4 +1,5 @@
-import React, { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
+import PropTypes from "prop-types";
 
 export const Dropdown = ({
   trigger,
@@ -33,7 +34,7 @@ export const Dropdown = ({
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, [isOpen]);
+  }, [isOpen, onOpenChange]);
 
   const alignClasses = {
     left: "left-0",
@@ -49,9 +50,12 @@ export const Dropdown = ({
         <div
           className={`
             absolute ${alignClasses[align]} top-full mt-2 z-50
-            min-w-[220px] bg-white border border-gray-200
+            min-w-[220px] max-w-[calc(100vw-2rem)] sm:max-w-none
+            bg-white dark:bg-[#303030] border border-gray-200 dark:border-[#404040]
             rounded-lg shadow-md overflow-hidden
             animate-fade-in backdrop-blur-sm
+            sm:absolute
+            max-sm:fixed max-sm:inset-x-4 max-sm:top-20 max-sm:mx-auto max-sm:w-fit
             ${className}
           `
             .trim()
@@ -92,5 +96,21 @@ export const DropdownItem = ({ icon, children, onClick, danger = false }) => {
 };
 
 export const DropdownDivider = () => {
-  return <div className="h-px bg-gray-100 my-1" />;
+  return <div className="h-px bg-gray-100 dark:bg-gray-700 my-1" />;
+};
+
+Dropdown.propTypes = {
+  trigger: PropTypes.node.isRequired,
+  children: PropTypes.node.isRequired,
+  align: PropTypes.oneOf(["left", "right", "center"]),
+  className: PropTypes.string,
+  closeOnInsideClick: PropTypes.bool,
+  onOpenChange: PropTypes.func,
+};
+
+DropdownItem.propTypes = {
+  icon: PropTypes.node,
+  children: PropTypes.node.isRequired,
+  onClick: PropTypes.func,
+  danger: PropTypes.bool,
 };

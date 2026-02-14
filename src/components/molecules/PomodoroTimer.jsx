@@ -26,7 +26,7 @@ export const PomodoroTimer = () => {
 
   return (
     <div
-      className={`p-6 w-80 bg-white dark:bg-[#303030] rounded-2xl shadow-xl border border-gray-100 dark:border-[#404040] ${isCritical ? "ring-4 ring-red-500 ring-offset-2 dark:ring-offset-[#303030] animate-vibrate" : "transition-all duration-300"}`}
+      className={`p-4 sm:p-6 w-[calc(100vw-2rem)] max-w-[20rem] sm:w-80 bg-white dark:bg-[#303030] rounded-2xl shadow-xl border border-gray-100 dark:border-[#404040] ${isCritical ? "ring-4 ring-red-500 ring-offset-2 dark:ring-offset-[#303030] animate-vibrate" : "transition-all duration-300"}`}
     >
       {/* Sessions Count with Reset */}
       <div className="flex justify-center items-center gap-2 mb-4">
