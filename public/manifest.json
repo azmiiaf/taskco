@@ -1,6 +1,6 @@
 {
   "short_name": "TaskCo",
-  "name": "TaskCo - GDSC Collaboration Platform",
+  "name": "TaskCo - by azmiiiaf",
   "icons": [
     {
       "src": "logo.png",
@@ -17,5 +17,5 @@
   "start_url": ".",
   "display": "standalone",
   "theme_color": "#111827",
-  "background_color": "#111827"
+  "background_color": "#00000"
 }
