@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import logoImg from "../../assets/logo.png";
 import PropTypes from "prop-types";
 import { Button, Input, TextArea, iconComponents, FolderIcon } from "../atoms";
 import {
@@ -212,7 +213,7 @@ export const DashboardPage = ({
   return (
     <div className="min-h-screen bg-white dark:bg-[#212121]">
       <Header
-        logo={<img src="/logo.png" alt="TaskCo" className="h-12 w-auto" />}
+        logo={<img src={logoImg} alt="TaskCo" className="h-12 w-auto" />}
         title="TaskCo"
         subtitle="Your Workspaces"
         user={user}

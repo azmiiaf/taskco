@@ -64,7 +64,7 @@ export const AuthPage = ({ onLogin }) => {
         }
       } else {
         // Register logic
-        showToast("Sedang mendaftarkan akun...", "info");
+        showToast("Silahkan verify akun di gmail...", "info");
         // userStorage.signup returns { user, session }
         const { user, session } = await userStorage.signup(
           formData.email,

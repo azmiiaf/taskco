@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import logoImg from "../../assets/logo.png";
 import { Button, Input, TextArea, Select, Badge } from "../atoms";
 import { Modal, InviteMemberModal, ConfirmModal } from "../molecules";
 import { Header, TaskCard, GanttChart } from "../organisms";
@@ -258,7 +259,7 @@ export const TaskBoardPage = ({
   return (
     <div className="min-h-screen bg-white">
       <Header
-        logo={<img src="/logo.png" alt="TaskCo" className="h-12 w-auto" />}
+        logo={<img src={logoImg} alt="TaskCo" className="h-12 w-auto" />}
         title={workspace.name}
         subtitle={workspace.description}
         user={user}
