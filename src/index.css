@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+/* Light Mode - Ensure white backgrounds and dark text */
+html:not(.dark) body,
+html:not(.dark) .bg-white {
+  background-color: #ffffff !important;
+}
+
+html:not(.dark) .bg-gray-50 {
+  background-color: #f9fafb !important;
+}
+
+html:not(.dark) .bg-gray-100 {
+  background-color: #f3f4f6 !important;
+}
+
+/* Light mode text colors - ensure dark text */
+html:not(.dark) .text-gray-900,
+html:not(.dark) .text-gray-800,
+html:not(.dark) .text-gray-700 {
+  color: #111827 !important;
+}
+
+html:not(.dark) .text-gray-600 {
+  color: #4b5563 !important;
+}
+
+html:not(.dark) .text-gray-500 {
+  color: #6b7280 !important;
+}
+
+html:not(.dark) .text-gray-400 {
+  color: #9ca3af !important;
+}
+
+html:not(.dark) .text-gray-300 {
+  color: #d1d5db !important;
+}
+
+html:not(.dark) .text-black {
+  color: #000000 !important;
+}
+
+/* Manual Dark Mode Implementation */
+.dark {
+  color-scheme: dark;
+}
+
+/* Force dark backgrounds when .dark class is present */
+.dark .bg-white {
+  background-color: #212121 !important;
+}
+
+.dark .bg-gray-50,
+.dark .bg-gray-100 {
+  background-color: #303030 !important;
+}
+
+.dark .bg-gray-800,
+.dark .bg-gray-900 {
+  background-color: #303030 !important;
+}
+
+/* Dark mode for colored backgrounds - comprehensive */
+.dark .bg-yellow-50,
+.dark .bg-yellow-100,
+.dark .bg-yellow-200 {
+  background-color: #3d3520 !important;
+}
+
+.dark .bg-orange-50,
+.dark .bg-orange-100,
+.dark .bg-orange-200 {
+  background-color: #3d2a20 !important;
+}
+
+.dark .bg-red-50,
+.dark .bg-red-100,
+.dark .bg-red-200 {
+  background-color: #3d2020 !important;
+}
+
+.dark .bg-green-50,
+.dark .bg-green-100,
+.dark .bg-green-200 {
+  background-color: #203d20 !important;
+}
+
+.dark .bg-purple-50,
+.dark .bg-purple-100 {
+  background-color: #2d2040 !important;
+}
+
+.dark .bg-pink-50,
+.dark .bg-pink-100 {
+  background-color: #3d2030 !important;
+}
+
+/* Preserve button colors in dark mode - DON'T change these */
+.dark .bg-blue-500,
+.dark .bg-blue-600,
+.dark .bg-blue-700 {
+  /* Keep original blue colors for buttons */
+}
+
+.dark .bg-red-500,
+.dark .bg-red-600,
+.dark .bg-red-700 {
+  /* Keep original red colors for buttons */
+}
+
+.dark .bg-green-500,
+.dark .bg-green-600,
+.dark .bg-green-700 {
+  /* Keep original green colors for buttons */
+}
+
+/* Catch-all for light backgrounds EXCEPT buttons */
+.dark
+  [class*="bg-"][class*="-50"]:not([class*="-500"]):not([class*="-600"]):not(
+    [class*="-700"]
+  ),
+.dark
+  [class*="bg-"][class*="-100"]:not([class*="-500"]):not([class*="-600"]):not(
+    [class*="-700"]
+  ) {
+  background-color: #303030 !important;
+}
+
+/* Exception: Don't apply to bg-blue-50/100 if it's inside a button or has hover */
+.dark .bg-blue-50:not(button):not(.hover\:bg-blue-600),
+.dark .bg-blue-100:not(button):not(.hover\:bg-blue-600) {
+  background-color: #1e293b !important;
+}
+
+/* Borders */
+.dark .border-gray-200,
+.dark .border-gray-100 {
+  border-color: #404040 !important;
+}
+
+.dark .border-gray-700 {
+  border-color: #404040 !important;
+}
+
+.dark .border-yellow-100,
+.dark .border-yellow-200 {
+  border-color: #5a4a2a !important;
+}
+
+/* Dark mode text colors - comprehensive coverage */
+.dark .text-gray-900,
+.dark .text-gray-800,
+.dark .text-gray-700 {
+  color: #ececec !important;
+}
+
+.dark .text-gray-600,
+.dark .text-gray-500 {
+  color: #b4b4b4 !important;
+}
+
+.dark .text-gray-400,
+.dark .text-gray-300 {
+  color: #b4b4b4 !important;
+}
+
+.dark .text-gray-200,
+.dark .text-gray-100 {
+  color: #e5e5e5 !important;
+}
+
+.dark .text-white {
+  color: #ececec !important;
+}
+
+.dark .text-black {
+  color: #ececec !important;
+}
+
+/* Hover states */
+.dark .hover\:bg-gray-100:hover {
+  background-color: #404040 !important;
+}
+
+.dark .hover\:bg-gray-700:hover {
+  background-color: #404040 !important;
+}
+
+.dark .hover\:text-gray-700:hover,
+.dark .hover\:text-gray-900:hover {
+  color: #ffffff !important;
+}
+
+@keyframes vibrate {
+  0% {
+    transform: translate(0);
+  }
+  12.5% {
+    transform: translate(-2px, 1px) rotate(-0.5deg);
+  }
+  25% {
+    transform: translate(2px, -1px) rotate(0.5deg);
+  }
+  37.5% {
+    transform: translate(-2px, -1px) rotate(-0.5deg);
+  }
+  50% {
+    transform: translate(2px, 1px) rotate(0.5deg);
+  }
+  62.5% {
+    transform: translate(-1px, 2px) rotate(-0.5deg);
+  }
+  75% {
+    transform: translate(1px, -2px) rotate(0.5deg);
+  }
+  87.5% {
+    transform: translate(-1px, -2px) rotate(-0.5deg);
+  }
+  100% {
+    transform: translate(0);
+  }
+}
+
+.animate-vibrate {
+  animation: vibrate 0.2s linear infinite;
+  will-change: transform;
+}
