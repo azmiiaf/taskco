@@ -76,7 +76,10 @@ export const userStorage = {
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
-      options: { data: metaData }, // Name, etc.
+      options: {
+        data: metaData,
+        emailRedirectTo: window.location.origin,
+      }, // Name, etc.
     });
     if (error) throw error;
     return data;
