@@ -24,11 +24,7 @@ export const AuthPage = ({ onLogin, isRecovery, onRecoveryComplete }) => {
   // Detect recovery mode from URL hash or prop
   useEffect(() => {
     const hash = window.location.hash;
-    if (
-      isRecovery ||
-      (hash &&
-        (hash.includes("type=recovery") || hash.includes("access_token=")))
-    ) {
+    if (isRecovery || (hash && hash.includes("type=recovery"))) {
       setIsUpdateMode(true);
       setIsLogin(false);
       setIsResetMode(false);

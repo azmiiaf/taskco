@@ -19,10 +19,7 @@ function App() {
   // Detect recovery flow
   useEffect(() => {
     const hash = window.location.hash;
-    if (
-      hash &&
-      (hash.includes("type=recovery") || hash.includes("access_token="))
-    ) {
+    if (hash && hash.includes("type=recovery")) {
       setIsRecoveryFlow(true);
     }
   }, []);
