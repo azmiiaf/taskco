@@ -17,7 +17,7 @@ export const Button = ({
     primary:
       "text-white bg-black border-black hover:bg-neutral-800 active:bg-neutral-900",
     secondary:
-      "text-white bg-[#f2f2f2] text-neutral-900 border-[#d9d9d9] hover:bg-white hover:border-neutral-300",
+      "text-neutral-900 bg-[#f2f2f2] border-[#d9d9d9] hover:bg-white hover:border-neutral-300",
     ghost:
       "text-neutral-700 bg-transparent border-transparent hover:bg-neutral-100 hover:text-neutral-900",
     danger:

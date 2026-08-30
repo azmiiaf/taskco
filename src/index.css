@@ -79,23 +79,19 @@ html:not(.dark) {
 }
 
 html.dark .bg-white,
-html.dark .bg-[#ffffff],
 html.dark .bg-neutral-50,
 html.dark .bg-neutral-100,
 html.dark .bg-gray-50,
 html.dark .bg-gray-100,
-html.dark .bg-[#f5f5f4],
-html.dark .bg-[#fafaf9],
-html.dark .bg-[#f4f4f5] {
+html.dark .bg-stone-50,
+html.dark .bg-zinc-50 {
   background-color: #111111 !important;
 }
 
-html:not(.dark) .bg-[#0b0b0b],
-html:not(.dark) .bg-[#111111],
 html:not(.dark) .bg-black,
 html:not(.dark) .bg-neutral-900,
-html:not(.dark) .bg-[#171717],
-html:not(.dark) .bg-[#1a1a1a] {
+html:not(.dark) .bg-zinc-900,
+html:not(.dark) .bg-stone-900 {
   background-color: #ffffff !important;
 }
 
@@ -103,15 +99,15 @@ html.dark .border-neutral-200,
 html.dark .border-neutral-300,
 html.dark .border-gray-200,
 html.dark .border-gray-100,
-html.dark .border-[#e5e5e5],
-html.dark .border-[#f5f5f5] {
+html.dark .border-stone-200,
+html.dark .border-zinc-200 {
   border-color: #2a2a2a !important;
 }
 
-html:not(.dark) .border-[#2a2a2a],
-html:not(.dark) .border-[#3a3a3a],
-html:not(.dark) .border-[#1f1f1f],
-html:not(.dark) .border-[#404040] {
+html:not(.dark) .border-black,
+html:not(.dark) .border-neutral-900,
+html:not(.dark) .border-zinc-900,
+html:not(.dark) .border-stone-900 {
   border-color: #e5e7eb !important;
 }
 
