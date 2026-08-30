@@ -318,7 +318,7 @@ export const TaskBoardPage = ({
                 className={`px-4 py-1.5 rounded-md text-xs font-bold transition-all ${
                   viewMode === "gantt"
                     ? isDark
-                      ? "bg-white text-neutral-900 border border-neutral-200"
+                      ? "bg-white text-white border border-neutral-200"
                       : "bg-neutral-900 text-white border border-neutral-900"
                     : isDark
                       ? "text-neutral-500 hover:text-neutral-700"
@@ -349,7 +349,7 @@ export const TaskBoardPage = ({
                   </svg>
                 }
               >
-                <span className="hidden lg:inline">Members</span>
+                <span className="hidden dark:bg-neutral-500 dark:text-white lg:inline">Members</span>
               </Button>
             )}
 
