@@ -332,7 +332,7 @@ export const TaskBoardPage = ({
             {isOwner && (
               <Button
                 variant="secondary"
-                className="dark:bg-neutral-50 dark:text-white"
+                className="dark:bg-black dark:text-white"
                 onClick={() => setIsInviteModalOpen(true)}
                 icon={
                   <svg
