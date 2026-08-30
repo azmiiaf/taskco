@@ -3,9 +3,12 @@ import PropTypes from "prop-types";
 import { Input } from "../atoms";
 import { userStorage, initializeDemoData } from "../../utils/storage";
 import { useToast } from "../../contexts/ToastContext";
+import { useTheme } from "../../hooks/useTheme";
 
 export const AuthPage = ({ onLogin, isRecovery, onRecoveryComplete }) => {
   const { showToast } = useToast();
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
   const [isLogin, setIsLogin] = useState(true);
   const [isResetMode, setIsResetMode] = useState(false);
   const [isUpdateMode, setIsUpdateMode] = useState(false);
@@ -263,13 +266,17 @@ export const AuthPage = ({ onLogin, isRecovery, onRecoveryComplete }) => {
                   onChange={(e) =>
                     setFormData({ ...formData, name: e.target.value })
                   }
-                  isDark
+                  isDark={isDark}
                   required
                 />
 
                 {/* Avatar Color Selector */}
                 <div className="mt-2 pt-4">
-                  <label className="block text-sm font-semibold text-gray-300 mb-4">
+                  <label
+                    className={`block text-sm font-semibold mb-4 ${
+                      isDark ? "text-gray-300" : "text-gray-700"
+                    }`}
+                  >
                     Choose your avatar color
                   </label>
                   <div className="grid grid-cols-4 gap-3">
@@ -322,7 +329,7 @@ export const AuthPage = ({ onLogin, isRecovery, onRecoveryComplete }) => {
                     setFormData({ ...formData, email: e.target.value })
                   }
                   list="email-history"
-                  isDark
+                  isDark={isDark}
                   required
                 />
                 <datalist id="email-history">
@@ -336,7 +343,11 @@ export const AuthPage = ({ onLogin, isRecovery, onRecoveryComplete }) => {
             {!isResetMode && (
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <label className="block text-sm font-semibold text-gray-300">
+                  <label
+                    className={`block text-sm font-semibold ${
+                      isDark ? "text-gray-300" : "text-gray-700"
+                    }`}
+                  >
                     {isUpdateMode ? "New Password" : "Password"}
                   </label>
                   {isLogin && !isUpdateMode && (
@@ -348,7 +359,11 @@ export const AuthPage = ({ onLogin, isRecovery, onRecoveryComplete }) => {
                         setError("");
                         setSuccess("");
                       }}
-                      className="text-sm text-gray-400 hover:text-gray-300 font-medium cursor-pointer"
+                      className={`text-sm font-medium cursor-pointer ${
+                        isDark
+                          ? "text-gray-400 hover:text-gray-300"
+                          : "text-gray-600 hover:text-gray-700"
+                      }`}
                     >
                       Forgot?
                     </button>
@@ -363,7 +378,7 @@ export const AuthPage = ({ onLogin, isRecovery, onRecoveryComplete }) => {
                   onChange={(e) =>
                     setFormData({ ...formData, password: e.target.value })
                   }
-                  isDark
+                  isDark={isDark}
                   required
                 />
               </div>
@@ -378,7 +393,7 @@ export const AuthPage = ({ onLogin, isRecovery, onRecoveryComplete }) => {
                 onChange={(e) =>
                   setFormData({ ...formData, confirmPassword: e.target.value })
                 }
-                isDark
+                isDark={isDark}
                 required
               />
             )}
