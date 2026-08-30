@@ -237,7 +237,7 @@ export const DashboardPage = ({
             onClick={() => setIsCreateModalOpen(true)}
             icon={
               <svg
-                className="w-5 h-5"
+                className="w-5 h-5 text-white"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -251,7 +251,7 @@ export const DashboardPage = ({
               </svg>
             }
           >
-            <span className="hidden text-black sm:inline">New Workspace</span>
+            <span className="hidden sm:inline text-white">New Workspace</span>
           </Button>
         }
       />
