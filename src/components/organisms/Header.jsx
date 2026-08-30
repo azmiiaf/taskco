@@ -82,12 +82,16 @@ export const Header = ({
               {/* Theme Toggle */}
               <button
                 onClick={toggleTheme}
-                className={`p-2 rounded-lg transition-colors cursor-pointer ${isDark ? "hover:bg-[#171717]" : "hover:bg-neutral-100"}`}
+                className={`p-2 rounded-lg border transition-colors cursor-pointer ${
+                  isDark
+                    ? "border-[#2a2a2a] bg-[#111111] hover:bg-[#171717] text-neutral-200"
+                    : "border-neutral-200 bg-white hover:bg-neutral-100 text-neutral-700"
+                }`}
                 aria-label="Toggle theme"
               >
                 {theme === "light" ? (
                   <svg
-                    className="w-5 h-5 text-gray-600 dark:text-gray-300"
+                    className="w-5 h-5"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -101,7 +105,7 @@ export const Header = ({
                   </svg>
                 ) : (
                   <svg
-                    className="w-5 h-5 text-gray-600 dark:text-gray-300"
+                    className="w-5 h-5"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
