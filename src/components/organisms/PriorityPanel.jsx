@@ -1,4 +1,5 @@
 import PropTypes from "prop-types";
+import { useTheme } from "../../hooks/useTheme";
 import { getRecommendationReasoning } from "../../utils/vikorAlgorithm";
 import { ClipboardIcon, StarIcon, PinIcon } from "../atoms/Icons";
 
@@ -20,6 +21,9 @@ const SparklesIcon = ({ className = "shrink-0 w-4 h-4" }) => (
 );
 
 export const PriorityPanel = ({ tasks, onTaskClick }) => {
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
+
   // Filter for tasks with VIKOR scores
   const rankedTasks = tasks
     .filter((task) => task.vikorScore && task.status !== "done")
@@ -68,12 +72,22 @@ export const PriorityPanel = ({ tasks, onTaskClick }) => {
 
   if (rankedTasks.length === 0) {
     return (
-      <div className="bg-[#111111] rounded-2xl p-6 border border-[#2a2a2a] text-center">
+      <div
+        className={`rounded-2xl p-6 border text-center ${isDark ? "bg-[#111111] border-[#2a2a2a]" : "bg-white border-neutral-200"}`}
+      >
         <div className="flex justify-center mb-3">
-          <SparklesIcon className="w-10 h-10 text-white" />
+          <SparklesIcon
+            className={`w-10 h-10 ${isDark ? "text-white" : "text-neutral-900"}`}
+          />
         </div>
-        <h3 className="font-bold text-white mb-1">Semua Selesai!</h3>
-        <p className="text-sm text-neutral-400">
+        <h3
+          className={`font-bold mb-1 ${isDark ? "text-white" : "text-neutral-900"}`}
+        >
+          Semua Selesai!
+        </h3>
+        <p
+          className={`text-sm ${isDark ? "text-neutral-400" : "text-neutral-600"}`}
+        >
           Tidak ada tugas mendesak saat ini.
         </p>
       </div>
@@ -81,15 +95,25 @@ export const PriorityPanel = ({ tasks, onTaskClick }) => {
   }
 
   return (
-    <div className="flex flex-col h-full bg-[#111111] rounded-2xl border border-[#2a2a2a] overflow-hidden">
-      <div className="p-4 sm:p-5 border-b border-[#2a2a2a] bg-[#161616]">
+    <div
+      className={`flex flex-col h-full rounded-2xl border overflow-hidden ${isDark ? "bg-[#2a2a2a] border-[#3a3a3a]" : "bg-white border-neutral-200"}`}
+    >
+      <div
+        className={`p-4 sm:p-5 border-b ${isDark ? "border-[#3a3a3a] bg-[#1f1f1f]" : "border-neutral-200 bg-neutral-50"}`}
+      >
         <div className="flex items-center gap-3">
-          <SparklesIcon className="w-6 h-6 text-white" />
+          <SparklesIcon
+            className={`w-6 h-6 ${isDark ? "text-white" : "text-neutral-900"}`}
+          />
           <div>
-            <h2 className="text-sm sm:text-base font-bold text-white">
+            <h2
+              className={`text-sm sm:text-base font-bold ${isDark ? "text-white" : "text-neutral-900"}`}
+            >
               Yang Harus Dikerjakan
             </h2>
-            <p className="text-[9px] sm:text-[10px] text-neutral-400 uppercase tracking-wider font-bold">
+            <p
+              className={`text-[9px] sm:text-[10px] uppercase tracking-wider font-bold ${isDark ? "text-neutral-300" : "text-neutral-500"}`}
+            >
               Rekomendasi Cerdas
             </p>
           </div>
@@ -115,31 +139,41 @@ export const PriorityPanel = ({ tasks, onTaskClick }) => {
                   <div
                     key={task.id}
                     onClick={() => onTaskClick(task)}
-                    className={`p-3 border rounded-xl cursor-pointer transition-all hover:border-neutral-500 ${badge.bgColor} border-[#e5e5e5]`}
+                    className={`p-3 border rounded-xl cursor-pointer transition-all ${isDark ? "bg-[#1d1d1d] border-[#3a3a3a] hover:border-[#4a4a4a]" : `${badge.bgColor} border-[#e5e5e5] hover:border-neutral-500`}`}
                   >
                     <div className="flex gap-3">
-                      <div className="shrink-0 bg-[#f5f5f4] rounded-lg w-8 h-8 flex items-center justify-center border border-[#e5e5e5]">
-                        <span className="text-xs font-black text-neutral-900">
+                      <div
+                        className={`shrink-0 rounded-lg w-8 h-8 flex items-center justify-center border ${isDark ? "bg-[#2d2d2d] border-[#4a4a4a]" : "bg-[#f5f5f4] border-[#e5e5e5]"}`}
+                      >
+                        <span
+                          className={`text-xs font-black ${isDark ? "text-white" : "text-neutral-900"}`}
+                        >
                           #{task.vikorScore.rank}
                         </span>
                       </div>
                       <div className="flex-1 min-w-0">
-                        <h4 className="font-bold text-neutral-900 text-sm truncate mb-0.5">
+                        <h4
+                          className={`font-bold text-sm truncate mb-0.5 ${isDark ? "text-white" : "text-neutral-900"}`}
+                        >
                           {task.title}
                         </h4>
                         {task.workspaceName && (
                           <div className="flex items-center gap-1 mb-1">
-                            <span className="text-[9px] font-bold text-neutral-700 uppercase tracking-tighter">
+                            <span
+                              className={`text-[9px] font-bold uppercase tracking-tighter ${isDark ? "text-neutral-300" : "text-neutral-700"}`}
+                            >
                               {task.workspaceName}
                             </span>
                           </div>
                         )}
-                        <p className="text-[10px] text-neutral-700 mb-2 font-semibold leading-relaxed">
+                        <p
+                          className={`text-[10px] mb-2 font-semibold leading-relaxed ${isDark ? "text-neutral-300" : "text-neutral-700"}`}
+                        >
                           {reasoning}
                         </p>
                         <div className="flex items-center gap-2">
                           <span
-                            className={`inline-flex items-center px-2 py-0.5 rounded text-[9px] font-bold uppercase ${badge.textColor} bg-white/50 border ${badge.borderColor}`}
+                            className={`inline-flex items-center px-2 py-0.5 rounded text-[9px] font-bold uppercase ${isDark ? "bg-[#2d2d2d] border border-[#4a4a4a] text-neutral-200" : `${badge.textColor} bg-white/50 border ${badge.borderColor}`}`}
                           >
                             {badge.text}
                           </span>
@@ -170,23 +204,29 @@ export const PriorityPanel = ({ tasks, onTaskClick }) => {
                   <div
                     key={task.id}
                     onClick={() => onTaskClick(task)}
-                    className="p-3 border border-gray-100 dark:border-[#404040]/50 rounded-xl cursor-pointer transition-all hover:bg-gray-50 dark:hover:bg-[#404040] flex items-center justify-between group bg-white dark:bg-[#303030]"
+                    className={`p-3 border rounded-xl cursor-pointer transition-all flex items-center justify-between group ${isDark ? "border-[#3a3a3a] bg-[#1f1f1f] hover:bg-[#242424]" : "border-gray-100 bg-white hover:bg-gray-50"}`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <span className="shrink-0 text-[10px] font-bold text-blue-500 dark:text-blue-400 w-5">
                         #{task.vikorScore.rank}
                       </span>
                       <div className="min-w-0">
-                        <h4 className="font-bold text-gray-900 dark:text-[#f3f4f6] truncate text-xs group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                        <h4
+                          className={`font-bold truncate text-xs transition-colors ${isDark ? "text-white" : "text-gray-900"}`}
+                        >
                           {task.title}
                         </h4>
                         <div className="flex items-center gap-1">
                           {task.workspaceName && (
-                            <span className="text-[8px] font-bold text-blue-400 uppercase tracking-tighter">
+                            <span
+                              className={`text-[8px] font-bold uppercase tracking-tighter ${isDark ? "text-neutral-300" : "text-blue-400"}`}
+                            >
                               {task.workspaceName} •
                             </span>
                           )}
-                          <p className="text-[9px] text-gray-600 dark:text-[#d1d5db] truncate font-medium">
+                          <p
+                            className={`text-[9px] truncate font-medium ${isDark ? "text-neutral-300" : "text-gray-600"}`}
+                          >
                             {reasoning}
                           </p>
                         </div>
@@ -211,8 +251,12 @@ export const PriorityPanel = ({ tasks, onTaskClick }) => {
       </div>
 
       {/* Footer */}
-      <div className="p-3 border-t border-[#2a2a2a] bg-[#161616] text-center">
-        <p className="text-[9px] text-neutral-400 font-bold leading-tight">
+      <div
+        className={`p-3 border-t text-center ${isDark ? "border-[#2a2a2a] bg-[#161616]" : "border-neutral-200 bg-neutral-50"}`}
+      >
+        <p
+          className={`text-[9px] font-bold leading-tight ${isDark ? "text-neutral-400" : "text-neutral-600"}`}
+        >
           Berdasarkan perhitungan kompleksitas,
           <br />
           urgensi, dan prioritas tugas.

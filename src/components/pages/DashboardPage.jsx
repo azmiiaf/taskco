@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import logoImg from "../../assets/logo.png";
 import PropTypes from "prop-types";
+import { useTheme } from "../../hooks/useTheme";
 import {
   Button,
   Input,
@@ -32,6 +33,8 @@ export const DashboardPage = ({
   onLogout,
 }) => {
   const { showToast } = useToast();
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
   const [workspaces, setWorkspaces] = useState([]);
   const [allTasksWithVikor, setAllTasksWithVikor] = useState([]);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
@@ -218,7 +221,9 @@ export const DashboardPage = ({
   ];
 
   return (
-    <div className="min-h-screen bg-[#0b0b0b]">
+    <div
+      className={`min-h-screen transition-colors duration-200 ${isDark ? "bg-[#0b0b0b]" : "bg-[#f5f5f4]"}`}
+    >
       <Header
         logo={<img src={logoImg} alt="TaskCo" className="h-12 w-auto" />}
         title="TaskCo"
@@ -254,20 +259,24 @@ export const DashboardPage = ({
       <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-10 max-w-[1600px]">
         <div className="flex flex-col xl:flex-row gap-10">
           <div className="flex-1 min-w-0">
-            <div className="mb-10 p-8 sm:p-12 rounded-2xl border border-[#2a2a2a] bg-[#f5f5f4] relative overflow-hidden">
-              <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(17,17,17,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(17,17,17,0.03)_1px,transparent_1px)] bg-[size:28px_28px]"></div>
+            <div
+              className={`mb-10 p-8 sm:p-12 rounded-2xl border relative overflow-hidden transition-colors duration-200 ${isDark ? "border-[#2a2a2a] bg-[#111111]" : "border-neutral-200 bg-white"}`}
+            >
+              <div
+                className={`absolute inset-0 ${isDark ? "bg-[linear-gradient(to_right,rgba(17,17,17,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(17,17,17,0.03)_1px,transparent_1px)]" : "bg-[linear-gradient(to_right,rgba(17,17,17,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(17,17,17,0.02)_1px,transparent_1px)]"} bg-[size:28px_28px]`}
+              ></div>
               <div className="relative z-10">
                 <div className="flex items-center gap-3">
                   <SplitText
                     text={`Welcome back, ${user.name}!`}
-                    className="text-4xl font-bold text-neutral-900"
+                    className={`text-4xl font-bold ${isDark ? "text-white" : "text-neutral-900"}`}
                     delay={40}
                     duration={1}
                     ease="power4.out"
                     textAlign="left"
                   />
                   <svg
-                    className="w-10 h-10 text-neutral-900"
+                    className={`w-10 h-10 ${isDark ? "text-white" : "text-neutral-900"}`}
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -281,9 +290,13 @@ export const DashboardPage = ({
                   </svg>
                 </div>
                 <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-3">
-                  <p className="text-neutral-600 text-lg max-w-md">
+                  <p
+                    className={`text-lg max-w-md ${isDark ? "text-neutral-300" : "text-neutral-600"}`}
+                  >
                     You have{" "}
-                    <span className="font-bold text-neutral-900">
+                    <span
+                      className={`font-bold ${isDark ? "text-white" : "text-neutral-900"}`}
+                    >
                       {workspaces.length}
                     </span>{" "}
                     workspace{workspaces.length !== 1 ? "s" : ""} active.
@@ -296,10 +309,14 @@ export const DashboardPage = ({
             {workspaces.length > 0 ? (
               <div>
                 <div className="flex items-center justify-between mb-8">
-                  <h3 className="text-2xl font-bold text-white">
+                  <h3
+                    className={`text-2xl font-bold ${isDark ? "text-white" : "text-neutral-900"}`}
+                  >
                     Your Workspaces
                   </h3>
-                  <div className="text-sm font-medium text-neutral-400 uppercase tracking-widest">
+                  <div
+                    className={`text-sm font-medium uppercase tracking-widest ${isDark ? "text-neutral-400" : "text-neutral-500"}`}
+                  >
                     {workspaces.length} Total
                   </div>
                 </div>

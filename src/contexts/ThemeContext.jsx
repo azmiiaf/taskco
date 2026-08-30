@@ -4,44 +4,50 @@ export const ThemeContext = createContext();
 
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(() => {
-    // Check localStorage first
-    const savedTheme = localStorage.getItem("taskco-theme");
-    console.log("[Theme] Initial theme from localStorage:", savedTheme);
-    if (savedTheme) return savedTheme;
+    try {
+      const savedTheme = localStorage.getItem("taskco-theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        return savedTheme;
+      }
+    } catch (error) {
+      console.warn("[Theme] localStorage unavailable:", error);
+    }
 
-    // Check system preference
-    if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      console.log("[Theme] Using system dark mode preference");
+    if (
+      window.matchMedia &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches
+    ) {
       return "dark";
     }
 
-    console.log("[Theme] Defaulting to light mode");
     return "light";
   });
 
-  useEffect(() => {
-    console.log("[Theme] Theme changed to:", theme);
+  const applyThemeToDocument = (nextTheme) => {
+    if (typeof document === "undefined") return;
 
-    // Apply theme to document root
     const root = document.documentElement;
-    if (theme === "dark") {
-      root.classList.add("dark");
-      console.log("[Theme] Added 'dark' class to root");
-    } else {
-      root.classList.remove("dark");
-      console.log("[Theme] Removed 'dark' class from root");
-    }
+    const isDark = nextTheme === "dark";
 
-    // Save to localStorage
-    localStorage.setItem("taskco-theme", theme);
-    console.log("[Theme] Saved to localStorage:", theme);
+    root.classList.toggle("dark", isDark);
+    root.setAttribute("data-theme", nextTheme);
+    root.style.colorScheme = isDark ? "dark" : "light";
+
+    try {
+      localStorage.setItem("taskco-theme", nextTheme);
+    } catch (error) {
+      console.warn("[Theme] Failed to write localStorage:", error);
+    }
+  };
+
+  useEffect(() => {
+    applyThemeToDocument(theme);
   }, [theme]);
 
   const toggleTheme = () => {
-    console.log("[Theme] Toggle clicked, current theme:", theme);
     setTheme((prev) => {
       const newTheme = prev === "light" ? "dark" : "light";
-      console.log("[Theme] Switching from", prev, "to", newTheme);
+      applyThemeToDocument(newTheme);
       return newTheme;
     });
   };

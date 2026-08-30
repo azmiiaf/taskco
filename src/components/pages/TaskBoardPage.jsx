@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import logoImg from "../../assets/logo.png";
+import { useTheme } from "../../hooks/useTheme";
 import { Button, Input, TextArea, Select, Badge } from "../atoms";
 import { Modal, InviteMemberModal, ConfirmModal } from "../molecules";
 import { Header, TaskCard, GanttChart } from "../organisms";
@@ -23,6 +24,8 @@ export const TaskBoardPage = ({
   onLogout,
 }) => {
   const { showToast } = useToast();
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
   const [workspace, setWorkspace] = useState(initialWorkspace);
   const [tasks, setTasks] = useState([]);
   const [selectedTask, setSelectedTask] = useState(null);
@@ -257,7 +260,9 @@ export const TaskBoardPage = ({
   const stats = getStats();
 
   return (
-    <div className="min-h-screen bg-[#0b0b0b]">
+    <div
+      className={`min-h-screen transition-colors duration-200 ${isDark ? "bg-[#0b0b0b]" : "bg-[#f5f5f4]"}`}
+    >
       <Header
         logo={<img src={logoImg} alt="TaskCo" className="h-12 w-auto" />}
         title={workspace.name}
@@ -291,13 +296,19 @@ export const TaskBoardPage = ({
         actions={
           <div className="flex items-center gap-4">
             {/* View Switcher */}
-            <div className="bg-[#171717] p-1 rounded-lg border border-[#2a2a2a] flex items-center mr-2">
+            <div
+              className={`p-1 rounded-lg border flex items-center mr-2 ${isDark ? "bg-[#171717] border-[#2a2a2a]" : "bg-neutral-100 border-neutral-200"}`}
+            >
               <button
                 onClick={() => setViewMode("kanban")}
                 className={`px-4 py-1.5 rounded-md text-xs font-bold transition-all ${
                   viewMode === "kanban"
-                    ? "bg-white text-neutral-900 border border-neutral-200"
-                    : "text-neutral-500 hover:text-neutral-700"
+                    ? isDark
+                      ? "bg-white text-neutral-900 border border-neutral-200"
+                      : "bg-neutral-900 text-white border border-neutral-900"
+                    : isDark
+                      ? "text-neutral-500 hover:text-neutral-700"
+                      : "text-neutral-500 hover:text-neutral-800"
                 }`}
               >
                 Board
@@ -306,8 +317,12 @@ export const TaskBoardPage = ({
                 onClick={() => setViewMode("gantt")}
                 className={`px-4 py-1.5 rounded-md text-xs font-bold transition-all ${
                   viewMode === "gantt"
-                    ? "bg-white text-neutral-900 border border-neutral-200"
-                    : "text-neutral-500 hover:text-neutral-700"
+                    ? isDark
+                      ? "bg-white text-neutral-900 border border-neutral-200"
+                      : "bg-neutral-900 text-white border border-neutral-900"
+                    : isDark
+                      ? "text-neutral-500 hover:text-neutral-700"
+                      : "text-neutral-500 hover:text-neutral-800"
                 }`}
               >
                 Timeline
@@ -363,45 +378,77 @@ export const TaskBoardPage = ({
         }
       />
 
-      <main className="mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 bg-[#0b0b0b] max-w-[1800px]">
+      <main
+        className={`mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 max-w-[1800px] transition-colors duration-200 ${isDark ? "bg-[#0b0b0b]" : "bg-[#f5f5f4]"}`}
+      >
         <div className="mb-8 grid grid-cols-2 lg:grid-cols-5 gap-4">
-          <div className="bg-white rounded-xl p-5 border border-neutral-200">
-            <div className="text-3xl font-bold text-neutral-900">
+          <div
+            className={`rounded-xl p-5 border transition-colors duration-200 ${isDark ? "bg-[#111111] border-[#2a2a2a]" : "bg-white border-neutral-200"}`}
+          >
+            <div
+              className={`text-3xl font-bold ${isDark ? "text-white" : "text-neutral-900"}`}
+            >
               {stats.total}
             </div>
-            <div className="text-[10px] text-neutral-500 uppercase tracking-[0.2em] font-semibold mt-2">
+            <div
+              className={`text-[10px] uppercase tracking-[0.2em] font-semibold mt-2 ${isDark ? "text-neutral-400" : "text-neutral-500"}`}
+            >
               Total Tasks
             </div>
           </div>
-          <div className="bg-white rounded-xl p-5 border border-neutral-200">
-            <div className="text-3xl font-bold text-neutral-700">
+          <div
+            className={`rounded-xl p-5 border transition-colors duration-200 ${isDark ? "bg-[#111111] border-[#2a2a2a]" : "bg-white border-neutral-200"}`}
+          >
+            <div
+              className={`text-3xl font-bold ${isDark ? "text-white" : "text-neutral-700"}`}
+            >
               {stats.todo}
             </div>
-            <div className="text-[10px] text-neutral-500 uppercase tracking-[0.2em] font-semibold mt-2">
+            <div
+              className={`text-[10px] uppercase tracking-[0.2em] font-semibold mt-2 ${isDark ? "text-neutral-400" : "text-neutral-500"}`}
+            >
               To Do
             </div>
           </div>
-          <div className="bg-white rounded-xl p-5 border border-neutral-200">
-            <div className="text-3xl font-bold text-neutral-700">
+          <div
+            className={`rounded-xl p-5 border transition-colors duration-200 ${isDark ? "bg-[#111111] border-[#2a2a2a]" : "bg-white border-neutral-200"}`}
+          >
+            <div
+              className={`text-3xl font-bold ${isDark ? "text-white" : "text-neutral-700"}`}
+            >
               {stats.inProgress}
             </div>
-            <div className="text-[10px] text-neutral-500 uppercase tracking-[0.2em] font-semibold mt-2">
+            <div
+              className={`text-[10px] uppercase tracking-[0.2em] font-semibold mt-2 ${isDark ? "text-neutral-400" : "text-neutral-500"}`}
+            >
               In Progress
             </div>
           </div>
-          <div className="bg-white rounded-xl p-5 border border-neutral-200">
-            <div className="text-3xl font-bold text-neutral-700">
+          <div
+            className={`rounded-xl p-5 border transition-colors duration-200 ${isDark ? "bg-[#111111] border-[#2a2a2a]" : "bg-white border-neutral-200"}`}
+          >
+            <div
+              className={`text-3xl font-bold ${isDark ? "text-white" : "text-neutral-700"}`}
+            >
               {stats.review}
             </div>
-            <div className="text-[10px] text-neutral-500 uppercase tracking-[0.2em] font-semibold mt-2">
+            <div
+              className={`text-[10px] uppercase tracking-[0.2em] font-semibold mt-2 ${isDark ? "text-neutral-400" : "text-neutral-500"}`}
+            >
               Review
             </div>
           </div>
-          <div className="bg-white rounded-xl p-5 border border-neutral-200">
-            <div className="text-3xl font-bold text-neutral-700">
+          <div
+            className={`rounded-xl p-5 border transition-colors duration-200 ${isDark ? "bg-[#111111] border-[#2a2a2a]" : "bg-white border-neutral-200"}`}
+          >
+            <div
+              className={`text-3xl font-bold ${isDark ? "text-white" : "text-neutral-700"}`}
+            >
               {stats.done}
             </div>
-            <div className="text-[10px] text-neutral-500 uppercase tracking-[0.2em] font-semibold mt-2">
+            <div
+              className={`text-[10px] uppercase tracking-[0.2em] font-semibold mt-2 ${isDark ? "text-neutral-400" : "text-neutral-500"}`}
+            >
               Done
             </div>
           </div>
@@ -415,7 +462,7 @@ export const TaskBoardPage = ({
               return (
                 <div
                   key={column.id}
-                  className="bg-white rounded-2xl p-5 border border-neutral-200 min-h-[600px] flex flex-col transition-all"
+                  className={`rounded-2xl p-5 border min-h-[600px] flex flex-col transition-all ${isDark ? "bg-[#111111] border-[#2a2a2a]" : "bg-white border-neutral-200"}`}
                   onDragOver={handleDragOver}
                   onDrop={(e) => handleDrop(e, column.id)}
                 >

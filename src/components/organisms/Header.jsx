@@ -28,6 +28,8 @@ export const Header = ({
   const [isPomodoroOpen, setIsPomodoroOpen] = useState(false);
   const [isLogoutConfirmOpen, setIsLogoutConfirmOpen] = useState(false);
 
+  const isDark = theme === "dark";
+
   const formatTime = (seconds) => {
     const mins = Math.floor(seconds / 60);
     const secs = seconds % 60;
@@ -38,8 +40,8 @@ export const Header = ({
     <>
       <header
         className={`
-        bg-[#0b0b0b] border-b border-[#1f1f1f]
-        sticky top-0 z-40 backdrop-blur-sm
+        ${isDark ? "bg-[#0b0b0b] border-[#1f1f1f]" : "bg-white border-neutral-200"}
+        border-b sticky top-0 z-40 backdrop-blur-sm
         ${className}
       `
           .trim()
@@ -59,11 +61,15 @@ export const Header = ({
 
               {title && (
                 <div className="min-w-0 max-w-[150px] sm:max-w-none flex-1">
-                  <h1 className="text-xl sm:text-3xl font-bold text-white truncate leading-tight">
+                  <h1
+                    className={`text-xl sm:text-3xl font-bold truncate leading-tight ${isDark ? "text-white" : "text-neutral-900"}`}
+                  >
                     {title}
                   </h1>
                   {subtitle && (
-                    <p className="text-[10px] sm:text-sm text-neutral-400 truncate hidden lg:block">
+                    <p
+                      className={`text-[10px] sm:text-sm truncate hidden lg:block ${isDark ? "text-neutral-400" : "text-neutral-500"}`}
+                    >
                       {subtitle}
                     </p>
                   )}
@@ -76,7 +82,7 @@ export const Header = ({
               {/* Theme Toggle */}
               <button
                 onClick={toggleTheme}
-                className="p-2 rounded-lg hover:bg-[#171717] transition-colors cursor-pointer"
+                className={`p-2 rounded-lg transition-colors cursor-pointer ${isDark ? "hover:bg-[#171717]" : "hover:bg-neutral-100"}`}
                 aria-label="Toggle theme"
               >
                 {theme === "light" ? (
@@ -117,7 +123,7 @@ export const Header = ({
                 onOpenChange={setIsPomodoroOpen}
                 trigger={
                   <button
-                    className={`flex items-center gap-2 p-2 rounded-lg hover:bg-[#171717] transition-all cursor-pointer ${isActive && !isPomodoroOpen ? "bg-[#171717] px-3" : ""}`}
+                    className={`flex items-center gap-2 p-2 rounded-lg transition-all cursor-pointer ${isDark ? "hover:bg-[#171717]" : "hover:bg-neutral-100"} ${isActive && !isPomodoroOpen ? (isDark ? "bg-[#171717] px-3" : "bg-neutral-100 px-3") : ""}`}
                     aria-label="Pomodoro Timer"
                   >
                     <svg
@@ -152,7 +158,9 @@ export const Header = ({
                 <Dropdown
                   align="right"
                   trigger={
-                    <button className="flex items-center gap-2 sm:gap-3 hover:bg-[#171717] rounded-lg px-3 sm:px-4 py-2 transition-all cursor-pointer border border-transparent hover:border-[#2a2a2a]">
+                    <button
+                      className={`flex items-center gap-2 sm:gap-3 rounded-lg px-3 sm:px-4 py-2 transition-all cursor-pointer border ${isDark ? "hover:bg-[#171717] border-transparent hover:border-[#2a2a2a]" : "hover:bg-neutral-100 border-neutral-200 hover:border-neutral-300"}`}
+                    >
                       <UserInfo user={user} size="sm" />
                       <svg
                         className="w-4 h-4 text-gray-600 dark:text-gray-300"

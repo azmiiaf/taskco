@@ -1,4 +1,5 @@
 import PropTypes from "prop-types";
+import { useTheme } from "../../hooks/useTheme";
 import { iconComponents, FolderIcon, PinIcon } from "../atoms/Icons";
 import {
   MemberList,
@@ -18,11 +19,13 @@ export const WorkspaceCard = ({
   onLeave,
   className = "",
 }) => {
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
   const isOwner = workspace.ownerId === currentUserId;
 
   return (
     <div
-      className={`group relative bg-[#111111] rounded-xl border border-[#2a2a2a] hover:border-[#3a3a3a] transition-all duration-200 cursor-pointer ${className}`}
+      className={`group relative rounded-xl border transition-all duration-200 cursor-pointer ${isDark ? "bg-[#111111] border-[#2a2a2a] hover:border-[#3a3a3a]" : "bg-white border-neutral-200 hover:border-neutral-300"} ${className}`}
       onClick={() => onOpen(workspace)}
     >
       <div className="h-px bg-[#2a2a2a]"></div>
@@ -31,7 +34,9 @@ export const WorkspaceCard = ({
         {/* Icon & Title with Actions */}
         <div className="flex items-start gap-4 mb-5">
           <div className="relative shrink-0">
-            <div className="w-16 h-16 bg-neutral-100 dark:bg-neutral-900 rounded-xl flex items-center justify-center text-neutral-900 dark:text-neutral-100 border border-neutral-200 dark:border-neutral-800 transition-all">
+            <div
+              className={`w-16 h-16 rounded-xl flex items-center justify-center transition-all ${isDark ? "bg-neutral-900 text-white border border-neutral-800" : "bg-neutral-100 text-neutral-900 border border-neutral-200"}`}
+            >
               {(() => {
                 const IconComponent =
                   iconComponents[workspace.icon] || FolderIcon;
@@ -46,7 +51,9 @@ export const WorkspaceCard = ({
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-start justify-between gap-2">
-              <h3 className="text-lg font-semibold text-white truncate transition-colors">
+              <h3
+                className={`text-lg font-semibold truncate transition-colors ${isDark ? "text-white" : "text-neutral-900"}`}
+              >
                 {workspace.name}
               </h3>
               <div
@@ -56,9 +63,11 @@ export const WorkspaceCard = ({
                 <Dropdown
                   align="right"
                   trigger={
-                    <button className="p-2 hover:bg-gray-100 dark:hover:bg-[#404040] rounded-lg transition-colors text-gray-500 dark:text-gray-400 cursor-pointer">
+                    <button
+                      className={`p-2 rounded-lg transition-colors cursor-pointer ${isDark ? "hover:bg-[#404040] text-gray-400" : "hover:bg-neutral-100 text-neutral-500"}`}
+                    >
                       <svg
-                        className="w-5 h-5 text-gray-600 dark:text-gray-400"
+                        className={`w-5 h-5 ${isDark ? "text-gray-400" : "text-neutral-500"}`}
                         fill="currentColor"
                         viewBox="0 0 24 24"
                       >
@@ -128,7 +137,9 @@ export const WorkspaceCard = ({
               </div>
             </div>
             {workspace.description && (
-              <p className="text-sm text-neutral-400 line-clamp-2 mt-1.5">
+              <p
+                className={`text-sm line-clamp-2 mt-1.5 ${isDark ? "text-neutral-400" : "text-neutral-600"}`}
+              >
                 {workspace.description}
               </p>
             )}
@@ -137,8 +148,12 @@ export const WorkspaceCard = ({
 
         {/* Members Section */}
         {workspace.members && workspace.members.length > 0 && (
-          <div className="flex items-center justify-between py-4 border-t border-[#2a2a2a]">
-            <span className="text-xs font-semibold text-neutral-400 uppercase tracking-widest">
+          <div
+            className={`flex items-center justify-between py-4 border-t ${isDark ? "border-[#2a2a2a]" : "border-neutral-200"}`}
+          >
+            <span
+              className={`text-xs font-semibold uppercase tracking-widest ${isDark ? "text-neutral-400" : "text-neutral-500"}`}
+            >
               {workspace.members.length}{" "}
               {workspace.members.length === 1 ? "Member" : "Members"}
             </span>
@@ -147,10 +162,14 @@ export const WorkspaceCard = ({
         )}
 
         {/* Footer Info */}
-        <div className="flex items-center justify-between pt-4 border-t border-[#2a2a2a] mt-4">
+        <div
+          className={`flex items-center justify-between pt-4 border-t mt-4 ${isDark ? "border-[#2a2a2a]" : "border-neutral-200"}`}
+        >
           <div className="flex items-center gap-2">
             {isOwner && (
-              <span className="px-3 py-1 bg-[#1a1a1a] text-neutral-200 text-xs font-bold rounded-full border border-[#2a2a2a] uppercase tracking-tighter">
+              <span
+                className={`px-3 py-1 text-xs font-bold rounded-full uppercase tracking-tighter border ${isDark ? "bg-[#1a1a1a] text-neutral-200 border-[#2a2a2a]" : "bg-neutral-100 text-neutral-700 border-neutral-200"}`}
+              >
                 Owner
               </span>
             )}
