@@ -5,12 +5,17 @@ export const TextArea = ({
   error,
   rows = 5,
   className = "",
+  isDark = false,
   ...props
 }) => {
   return (
     <div className="w-full">
       {label && (
-        <label className="block text-sm font-semibold text-gray-700 mb-2.5 capitalize">
+        <label
+          className={`block text-sm font-semibold mb-2.5 capitalize ${
+            isDark ? "text-gray-200" : "text-gray-700"
+          }`}
+        >
           {label}
         </label>
       )}
@@ -19,6 +24,11 @@ export const TextArea = ({
         className={`
           input
           resize-vertical
+          ${
+            isDark
+              ? "bg-[#1a1a1a] text-white border-[#2a2a2a] placeholder:text-gray-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+              : "bg-white text-gray-900 border-gray-200"
+          }
           ${
             error
               ? "border-red-500 focus:border-red-500 focus:ring-red-200"

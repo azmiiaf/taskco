@@ -6,6 +6,7 @@ import { CommentSection } from "../organisms";
 import { taskStorage } from "../../utils/storage";
 import { permissions } from "../../utils/permissions";
 import { useToast } from "../../contexts/ToastContext";
+import { useTheme } from "../../hooks/useTheme";
 
 export const TaskDetailModal = ({
   task,
@@ -17,6 +18,8 @@ export const TaskDetailModal = ({
   users = [],
 }) => {
   const { showToast } = useToast();
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
   const [editMode, setEditMode] = useState(false);
   const [memberProfiles, setMemberProfiles] = useState([]);
   const [formData, setFormData] = useState({
@@ -189,17 +192,31 @@ export const TaskDetailModal = ({
       <div className="space-y-6">
         {/* Description */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+          <label
+            className={`block text-sm font-medium mb-2 ${
+              isDark ? "text-gray-200" : "text-gray-700"
+            }`}
+          >
             Description
           </label>
           {!editMode ? (
-            <div className="p-3 bg-gray-50 dark:bg-[#303030] rounded-lg border border-gray-200 dark:border-[#404040] min-h-[44px]">
+            <div
+              className={`p-3 rounded-lg border min-h-[44px] ${
+                isDark
+                  ? "bg-[#1a1a1a] border-[#2a2a2a]"
+                  : "bg-gray-50 border-gray-200"
+              }`}
+            >
               {task.description ? (
-                <p className="text-gray-900 dark:text-[#ececec] text-sm leading-relaxed">
+                <p
+                  className={`text-sm leading-relaxed ${
+                    isDark ? "text-gray-100" : "text-gray-900"
+                  }`}
+                >
                   {task.description}
                 </p>
               ) : (
-                <p className="text-gray-400 dark:text-gray-500 text-sm italic">
+                <p className={isDark ? "text-gray-500" : "text-gray-400"}>
                   No description
                 </p>
               )}
@@ -213,15 +230,24 @@ export const TaskDetailModal = ({
               }
               placeholder="Add task description..."
               className="text-base"
+              isDark={isDark}
             />
           )}
         </div>
 
         {/* Quick Info Grid */}
-        <div className="grid grid-cols-2 gap-4 p-4 bg-gray-50 rounded-lg">
+        <div
+          className={`grid grid-cols-2 gap-4 p-4 rounded-lg ${
+            isDark ? "bg-[#171717] border border-[#2a2a2a]" : "bg-gray-50"
+          }`}
+        >
           {/* Status */}
           <div>
-            <label className="block text-xs font-medium text-gray-500 mb-2">
+            <label
+              className={`block text-xs font-medium mb-2 ${
+                isDark ? "text-gray-300" : "text-gray-500"
+              }`}
+            >
               Status
             </label>
             {!editMode ? (
@@ -245,8 +271,12 @@ export const TaskDetailModal = ({
                             isActive
                               ? "bg-blue-600 text-white shadow-sm ring-2 ring-blue-600 ring-offset-1"
                               : !canMove
-                                ? "bg-gray-50 text-gray-300 cursor-not-allowed border-gray-100"
-                                : "bg-white text-gray-500 hover:bg-gray-100 border border-gray-200"
+                                ? isDark
+                                  ? "bg-[#1a1a1a] text-gray-500 cursor-not-allowed border border-[#2a2a2a]"
+                                  : "bg-gray-50 text-gray-300 cursor-not-allowed border-gray-100"
+                                : isDark
+                                  ? "bg-[#1a1a1a] text-gray-200 hover:bg-[#202020] border border-[#2a2a2a]"
+                                  : "bg-white text-gray-500 hover:bg-gray-100 border border-gray-200"
                           }`}
                     >
                       {option.label}
@@ -258,6 +288,7 @@ export const TaskDetailModal = ({
               <Select
                 options={statusOptions}
                 value={formData.status}
+                isDark={isDark}
                 onChange={(e) =>
                   setFormData({ ...formData, status: e.target.value })
                 }
@@ -267,7 +298,11 @@ export const TaskDetailModal = ({
 
           {/* Priority */}
           <div>
-            <label className="block text-xs font-medium text-gray-500 mb-2">
+            <label
+              className={`block text-xs font-medium mb-2 ${
+                isDark ? "text-gray-300" : "text-gray-500"
+              }`}
+            >
               Priority
             </label>
             {!editMode ? (
@@ -286,6 +321,7 @@ export const TaskDetailModal = ({
               <Select
                 options={priorityOptions}
                 value={formData.priority}
+                isDark={isDark}
                 onChange={(e) =>
                   setFormData({ ...formData, priority: e.target.value })
                 }
@@ -296,11 +332,19 @@ export const TaskDetailModal = ({
           {/* Start Date & Due Date Row */}
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-gray-500 mb-2">
+              <label
+                className={`block text-xs font-medium mb-2 ${
+                  isDark ? "text-gray-300" : "text-gray-500"
+                }`}
+              >
                 Start Date
               </label>
               {!editMode ? (
-                <p className="text-sm text-gray-700">
+                <p
+                  className={
+                    isDark ? "text-sm text-gray-200" : "text-sm text-gray-700"
+                  }
+                >
                   {formData.startDate
                     ? new Date(formData.startDate).toLocaleDateString("en-US", {
                         month: "short",
@@ -313,6 +357,7 @@ export const TaskDetailModal = ({
                 <Input
                   type="date"
                   value={formData.startDate}
+                  isDark={isDark}
                   onChange={(e) =>
                     setFormData({ ...formData, startDate: e.target.value })
                   }
@@ -321,11 +366,19 @@ export const TaskDetailModal = ({
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-gray-500 mb-2">
+              <label
+                className={`block text-xs font-medium mb-2 ${
+                  isDark ? "text-gray-300" : "text-gray-500"
+                }`}
+              >
                 Due Date
               </label>
               {!editMode ? (
-                <p className="text-sm text-gray-700">
+                <p
+                  className={
+                    isDark ? "text-sm text-gray-200" : "text-sm text-gray-700"
+                  }
+                >
                   {formData.dueDate
                     ? new Date(formData.dueDate).toLocaleDateString("en-US", {
                         month: "short",
@@ -338,6 +391,7 @@ export const TaskDetailModal = ({
                 <Input
                   type="date"
                   value={formData.dueDate}
+                  isDark={isDark}
                   onChange={(e) =>
                     setFormData({ ...formData, dueDate: e.target.value })
                   }
@@ -348,7 +402,11 @@ export const TaskDetailModal = ({
 
           {/* Assignees */}
           <div className="col-span-2">
-            <label className="block text-xs font-medium text-gray-500 mb-3">
+            <label
+              className={`block text-xs font-medium mb-3 ${
+                isDark ? "text-gray-300" : "text-gray-500"
+              }`}
+            >
               Assigned Members
             </label>
             {!editMode ? (
@@ -356,7 +414,13 @@ export const TaskDetailModal = ({
                 {task.assignees && task.assignees.length > 0 ? (
                   <MemberList members={task.assignees} max={3} size="sm" />
                 ) : (
-                  <p className="text-sm text-gray-400 italic">
+                  <p
+                    className={
+                      isDark
+                        ? "text-sm text-gray-500 italic"
+                        : "text-sm text-gray-400 italic"
+                    }
+                  >
                     No one assigned yet
                   </p>
                 )}
@@ -371,8 +435,12 @@ export const TaskDetailModal = ({
                     className={`flex items-center gap-2 p-2 rounded-xl border text-left transition-all
                       ${
                         formData.assigneeIds.includes(member.id)
-                          ? "bg-blue-50 border-blue-300 ring-1 ring-blue-300"
-                          : "bg-white border-gray-100 hover:border-gray-300"
+                          ? isDark
+                            ? "bg-blue-500/10 border-blue-500/60 ring-1 ring-blue-500/60"
+                            : "bg-blue-50 border-blue-300 ring-1 ring-blue-300"
+                          : isDark
+                            ? "bg-[#1a1a1a] border-[#2a2a2a] hover:border-[#3a3a3a]"
+                            : "bg-white border-gray-100 hover:border-gray-300"
                       }`}
                   >
                     <div
@@ -381,7 +449,9 @@ export const TaskDetailModal = ({
                     >
                       {member.name ? member.name.charAt(0).toUpperCase() : "?"}
                     </div>
-                    <span className="text-[10px] font-bold text-gray-900 truncate">
+                    <span
+                      className={`text-[10px] font-bold truncate ${isDark ? "text-gray-100" : "text-gray-900"}`}
+                    >
                       {member.name || "Unknown"}
                     </span>
                   </button>
@@ -392,12 +462,20 @@ export const TaskDetailModal = ({
         </div>
 
         {/* Complexity Slider (VIKOR Criteria) */}
-        <div className="p-4 bg-gray-50 rounded-lg">
+        <div
+          className={`p-4 rounded-lg ${isDark ? "bg-[#171717] border border-[#2a2a2a]" : "bg-gray-50"}`}
+        >
           <div className="flex items-center justify-between mb-2">
-            <label className="block text-xs font-medium text-gray-500">
+            <label
+              className={`block text-xs font-medium ${
+                isDark ? "text-gray-300" : "text-gray-500"
+              }`}
+            >
               Complexity (for smart prioritization)
             </label>
-            <span className="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100">
+            <span
+              className={`text-xs font-bold px-2 py-0.5 rounded-full border ${isDark ? "text-blue-200 bg-blue-500/10 border-blue-500/30" : "text-blue-600 bg-blue-50 border-blue-100"}`}
+            >
               {formData.complexity}/10
             </span>
           </div>
@@ -484,7 +562,9 @@ export const TaskDetailModal = ({
 
         {/* Checklist Section */}
         {!editMode && (
-          <div className="border-t border-gray-200 pt-6">
+          <div
+            className={`border-t pt-6 ${isDark ? "border-[#2a2a2a]" : "border-gray-200"}`}
+          >
             <Checklist
               items={task.checklist || []}
               canEdit={canEdit}
@@ -554,30 +634,50 @@ export const TaskDetailModal = ({
         )}
 
         {/* Timestamps */}
-        <div className="flex items-center justify-between text-xs text-gray-500 pt-4 border-t border-gray-200">
+        <div
+          className={`flex items-center justify-between text-xs pt-4 border-t ${
+            isDark
+              ? "text-gray-400 border-[#2a2a2a]"
+              : "text-gray-500 border-gray-200"
+          }`}
+        >
           <span>Created {new Date(task.createdAt).toLocaleString()}</span>
           <span>Updated {new Date(task.updatedAt).toLocaleString()}</span>
         </div>
 
         {/* Comments Section */}
         {!editMode && (
-          <div className="pt-6 border-t border-gray-200">
-            <h3 className="text-sm font-semibold text-gray-900 mb-4">
+          <div
+            className={`pt-6 border-t ${isDark ? "border-[#2a2a2a]" : "border-gray-200"}`}
+          >
+            <h3
+              className={`text-sm font-semibold mb-4 ${isDark ? "text-gray-100" : "text-gray-900"}`}
+            >
               Comments
             </h3>
             <CommentSection taskId={task.id} currentUser={user} />
           </div>
         )}
       </div>
-      <div className="px-6 py-4 bg-gray-50 border-t border-gray-100 mt-auto">
+      <div
+        className={`px-6 py-4 border-t mt-auto ${isDark ? "bg-[#171717] border-[#2a2a2a]" : "bg-gray-50 border-gray-100"}`}
+      >
         <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2 text-xs text-gray-500">
+          <div
+            className={`flex items-center gap-2 text-xs ${isDark ? "text-gray-300" : "text-gray-500"}`}
+          >
             <span>Created by:</span>
-            <span className="font-semibold text-gray-700">
+            <span
+              className={`font-semibold ${isDark ? "text-gray-100" : "text-gray-700"}`}
+            >
               {task.creatorName || "System"}
             </span>
           </div>
-          <div className="text-[10px] text-gray-400">
+          <div
+            className={
+              isDark ? "text-[10px] text-gray-500" : "text-[10px] text-gray-400"
+            }
+          >
             {new Date(task.createdAt).toLocaleString()}
           </div>
         </div>

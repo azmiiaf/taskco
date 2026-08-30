@@ -557,6 +557,7 @@ export const TaskBoardPage = ({
             label="Task Title"
             placeholder="e.g., Design landing page..."
             value={formData.title}
+            isDark={true}
             onChange={(e) =>
               setFormData({ ...formData, title: e.target.value })
             }
@@ -566,6 +567,7 @@ export const TaskBoardPage = ({
             label="Description (Optional)"
             placeholder="What needs to be done?"
             value={formData.description}
+            isDark={true}
             onChange={(e) =>
               setFormData({ ...formData, description: e.target.value })
             }
@@ -580,6 +582,7 @@ export const TaskBoardPage = ({
                 { value: "high", label: "High" },
               ]}
               value={formData.priority}
+              isDark={true}
               onChange={(e) =>
                 setFormData({ ...formData, priority: e.target.value })
               }
@@ -590,6 +593,7 @@ export const TaskBoardPage = ({
               type="date"
               label="Start Date (Optional)"
               value={formData.startDate}
+              isDark={true}
               onChange={(e) =>
                 setFormData({ ...formData, startDate: e.target.value })
               }
@@ -598,6 +602,7 @@ export const TaskBoardPage = ({
               type="date"
               label="Due Date (Optional)"
               value={formData.dueDate}
+              isDark={true}
               onChange={(e) =>
                 setFormData({ ...formData, dueDate: e.target.value })
               }

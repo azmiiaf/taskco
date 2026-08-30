@@ -22,7 +22,7 @@ export const Input = ({
       {label && (
         <label
           className={`block text-sm font-semibold mb-2 capitalize ${
-            isDark ? "text-gray-300" : "text-gray-700"
+            isDark ? "text-gray-200" : "text-gray-700"
           }`}
         >
           {label}

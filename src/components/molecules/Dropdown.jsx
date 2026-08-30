@@ -83,8 +83,8 @@ export const DropdownItem = ({ icon, children, onClick, danger = false }) => {
       onClick={onClick}
       className={`
         w-full px-4 py-3 flex items-center gap-3
-        hover:bg-neutral-50 transition-colors text-left font-medium cursor-pointer
-        ${danger ? "text-red-600 hover:bg-red-50" : "text-neutral-900"}
+        hover:bg-neutral-50 dark:hover:bg-[#1f1f1f] transition-colors text-left font-medium cursor-pointer
+        ${danger ? "text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30" : "text-neutral-900 dark:text-neutral-100"}
       `
         .trim()
         .replace(/\s+/g, " ")}

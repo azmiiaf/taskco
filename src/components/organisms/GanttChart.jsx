@@ -1,7 +1,10 @@
 import React, { useMemo, useRef } from "react";
+import { useTheme } from "../../hooks/useTheme";
 
 export const GanttChart = ({ tasks, onTaskClick }) => {
   const scrollRef = useRef(null);
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
 
   // Filter tasks that have at least a Due Date
   const chartTasks = useMemo(() => {
@@ -42,12 +45,22 @@ export const GanttChart = ({ tasks, onTaskClick }) => {
 
   if (chartTasks.length === 0) {
     return (
-      <div className="bg-white rounded-2xl p-12 border border-gray-200 text-center shadow-sm">
+      <div
+        className={`rounded-2xl p-12 border text-center shadow-sm ${
+          isDark
+            ? "bg-[#111111] border-[#2a2a2a] text-white"
+            : "bg-white border-gray-200 text-gray-900"
+        }`}
+      >
         <div className="text-5xl mb-4">📅</div>
-        <h3 className="text-xl font-bold text-gray-900 mb-2">
+        <h3
+          className={`text-xl font-bold mb-2 ${
+            isDark ? "text-white" : "text-gray-900"
+          }`}
+        >
           Belum Ada Jadwal
         </h3>
-        <p className="text-gray-500">
+        <p className={isDark ? "text-neutral-400" : "text-gray-500"}>
           Tambahkan tanggal jatuh tempo pada tugas Anda untuk melihat tampilan
           Gantt Chart.
         </p>
@@ -67,10 +80,18 @@ export const GanttChart = ({ tasks, onTaskClick }) => {
     );
 
     const colors = {
-      todo: "bg-gray-100 border-gray-300 text-gray-700",
-      "in-progress": "bg-blue-50 border-blue-200 text-blue-700 font-bold",
-      review: "bg-amber-50 border-amber-200 text-amber-700",
-      done: "bg-green-50 border-green-200 text-green-700 opacity-60",
+      todo: isDark
+        ? "bg-[#1a1a1a] border-[#3a3a3a] text-neutral-200"
+        : "bg-gray-100 border-gray-300 text-gray-700",
+      "in-progress": isDark
+        ? "bg-blue-500/15 border-blue-400/60 text-blue-200 font-bold"
+        : "bg-blue-50 border-blue-200 text-blue-700 font-bold",
+      review: isDark
+        ? "bg-amber-500/15 border-amber-400/60 text-amber-200"
+        : "bg-amber-50 border-amber-200 text-amber-700",
+      done: isDark
+        ? "bg-green-500/15 border-green-400/60 text-green-200 opacity-70"
+        : "bg-green-50 border-green-200 text-green-700 opacity-60",
     };
 
     return {
@@ -81,16 +102,38 @@ export const GanttChart = ({ tasks, onTaskClick }) => {
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden flex flex-col h-[700px]">
+    <div
+      className={`rounded-2xl border shadow-sm overflow-hidden flex flex-col h-[700px] ${
+        isDark
+          ? "bg-[#111111] border-[#2a2a2a] text-white"
+          : "bg-white border-gray-200 text-gray-900"
+      }`}
+    >
       {/* View Header */}
-      <div className="p-6 border-b border-gray-100 bg-gray-50/30 flex items-center justify-between">
+      <div
+        className={`p-6 border-b flex items-center justify-between ${
+          isDark
+            ? "border-[#2a2a2a] bg-[#171717]"
+            : "border-gray-100 bg-gray-50/30"
+        }`}
+      >
         <div>
-          <h2 className="text-lg font-bold text-gray-900">Timeline Proyek</h2>
-          <p className="text-xs text-gray-500 font-medium">
+          <h2
+            className={`text-lg font-bold ${isDark ? "text-white" : "text-gray-900"}`}
+          >
+            Timeline Proyek
+          </h2>
+          <p
+            className={`text-xs font-medium ${isDark ? "text-neutral-400" : "text-gray-500"}`}
+          >
             Visualisasi jadwal tugas dan durasi
           </p>
         </div>
-        <div className="flex gap-4 text-[10px] font-bold uppercase tracking-widest text-gray-400">
+        <div
+          className={`flex gap-4 text-[10px] font-bold uppercase tracking-widest ${
+            isDark ? "text-neutral-400" : "text-gray-400"
+          }`}
+        >
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-blue-500" /> In
             Progress
@@ -101,30 +144,57 @@ export const GanttChart = ({ tasks, onTaskClick }) => {
         </div>
       </div>
 
-      <div className="flex-1 overflow-auto bg-gray-50/20" ref={scrollRef}>
+      <div
+        className={`flex-1 overflow-auto ${isDark ? "bg-[#0f0f0f]" : "bg-gray-50/20"}`}
+        ref={scrollRef}
+      >
         <div className="relative min-w-max">
           {/* Timeline Header */}
-          <div className="flex sticky top-0 z-20 bg-white border-b border-gray-200 shadow-sm">
-            <div className="w-[200px] flex-shrink-0 border-r border-gray-200 bg-gray-50 p-4 font-bold text-xs text-gray-500 uppercase tracking-wider sticky left-0 z-30">
+          <div
+            className={`flex sticky top-0 z-20 border-b shadow-sm ${
+              isDark
+                ? "bg-[#111111] border-[#2a2a2a]"
+                : "bg-white border-gray-200"
+            }`}
+          >
+            <div
+              className={`w-[200px] flex-shrink-0 border-r p-4 font-bold text-xs uppercase tracking-wider sticky left-0 z-30 ${
+                isDark
+                  ? "border-[#2a2a2a] bg-[#171717] text-neutral-300"
+                  : "border-gray-200 bg-gray-50 text-gray-500"
+              }`}
+            >
               Nama Tugas
             </div>
             {timeline.map((date, i) => (
               <div
                 key={i}
-                className={`w-[120px] flex-shrink-0 p-3 text-center border-r border-gray-100 ${
-                  date.getDay() === 0 || date.getDay() === 6
-                    ? "bg-gray-50/50"
-                    : ""
+                className={`w-[120px] flex-shrink-0 p-3 text-center border-r ${
+                  isDark
+                    ? "border-[#2a2a2a] " +
+                      (date.getDay() === 0 || date.getDay() === 6
+                        ? "bg-[#161616]"
+                        : "bg-[#111111]")
+                    : "border-gray-100 " +
+                      (date.getDay() === 0 || date.getDay() === 6
+                        ? "bg-gray-50/50"
+                        : "")
                 }`}
               >
-                <div className="text-[10px] font-bold text-gray-400 uppercase">
+                <div
+                  className={`text-[10px] font-bold uppercase ${isDark ? "text-neutral-400" : "text-gray-400"}`}
+                >
                   {date.toLocaleDateString("id-ID", { weekday: "short" })}
                 </div>
                 <div
                   className={`text-sm font-bold mt-0.5 ${
                     new Date().toDateString() === date.toDateString()
-                      ? "text-blue-600 bg-blue-50 rounded-lg p-1"
-                      : "text-gray-700"
+                      ? isDark
+                        ? "text-blue-300 bg-blue-500/10 rounded-lg p-1"
+                        : "text-blue-600 bg-blue-50 rounded-lg p-1"
+                      : isDark
+                        ? "text-neutral-200"
+                        : "text-gray-700"
                   }`}
                 >
                   {date.getDate()}{" "}
@@ -141,10 +211,20 @@ export const GanttChart = ({ tasks, onTaskClick }) => {
               return (
                 <div
                   key={task.id}
-                  className="flex border-b border-gray-100 hover:bg-white/60 group transition-colors"
+                  className={`flex border-b group transition-colors ${
+                    isDark
+                      ? "border-[#2a2a2a] hover:bg-white/5"
+                      : "border-gray-100 hover:bg-white/60"
+                  }`}
                 >
                   {/* Task Name Label (Sticky Left) */}
-                  <div className="w-[200px] flex-shrink-0 border-r border-gray-200 bg-gray-50 px-4 py-5 flex items-center sticky left-0 z-10 font-medium text-sm text-gray-800 shadow-sm group-hover:text-blue-600 transition-colors">
+                  <div
+                    className={`w-[200px] flex-shrink-0 border-r px-4 py-5 flex items-center sticky left-0 z-10 font-medium text-sm shadow-sm transition-colors ${
+                      isDark
+                        ? "border-[#2a2a2a] bg-[#171717] text-neutral-200 group-hover:text-blue-300"
+                        : "border-gray-200 bg-gray-50 text-gray-800 group-hover:text-blue-600"
+                    }`}
+                  >
                     <span className="truncate">{task.title}</span>
                   </div>
 
@@ -155,7 +235,9 @@ export const GanttChart = ({ tasks, onTaskClick }) => {
                       {timeline.map((_, i) => (
                         <div
                           key={i}
-                          className="w-[120px] flex-shrink-0 border-r border-gray-100/50"
+                          className={`w-[120px] flex-shrink-0 border-r ${
+                            isDark ? "border-[#2a2a2a]" : "border-gray-100/50"
+                          }`}
                         />
                       ))}
                     </div>
@@ -186,21 +268,37 @@ export const GanttChart = ({ tasks, onTaskClick }) => {
       </div>
 
       {/* Footer Info */}
-      <div className="p-4 bg-gray-50 border-t border-gray-100">
+      <div
+        className={`p-4 border-t ${
+          isDark
+            ? "bg-[#171717] border-[#2a2a2a]"
+            : "bg-gray-50 border-gray-100"
+        }`}
+      >
         <div className="flex items-center gap-6 justify-center">
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 bg-blue-500 rounded-full" />
-            <span className="text-xs text-gray-600 font-medium">Aktif</span>
+            <span
+              className={`text-xs font-medium ${isDark ? "text-neutral-300" : "text-gray-600"}`}
+            >
+              Aktif
+            </span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 bg-gray-300 rounded-full" />
-            <span className="text-xs text-gray-600 font-medium">
+            <span
+              className={`text-xs font-medium ${isDark ? "text-neutral-300" : "text-gray-600"}`}
+            >
               Belum Mulai
             </span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 bg-green-500 rounded-full" />
-            <span className="text-xs text-gray-600 font-medium">Selesai</span>
+            <span
+              className={`text-xs font-medium ${isDark ? "text-neutral-300" : "text-gray-600"}`}
+            >
+              Selesai
+            </span>
           </div>
         </div>
       </div>

@@ -5,12 +5,17 @@ export const Select = ({
   options = [],
   error,
   className = "",
+  isDark = false,
   ...props
 }) => {
   return (
     <div className="w-full">
       {label && (
-        <label className="block text-sm font-semibold text-gray-700 mb-2 capitalize">
+        <label
+          className={`block text-sm font-semibold mb-2 capitalize ${
+            isDark ? "text-gray-200" : "text-gray-700"
+          }`}
+        >
           {label}
         </label>
       )}
@@ -19,10 +24,11 @@ export const Select = ({
           w-full px-4 py-2.5 rounded-lg font-medium transition-all border
           cursor-pointer
           appearance-none
-          bg-white
-          text-gray-900
-          border-gray-200
-          focus:border-blue-500 focus:ring-1 focus:ring-blue-500
+          ${
+            isDark
+              ? "bg-[#1a1a1a] text-white border-[#2a2a2a] focus:border-blue-500 focus:ring-1 focus:ring-blue-500 placeholder:text-gray-400"
+              : "bg-white text-gray-900 border-gray-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+          }
           focus:outline-none
           ${
             error
@@ -39,7 +45,9 @@ export const Select = ({
           <option
             key={option.value}
             value={option.value}
-            className="bg-white text-gray-900"
+            className={
+              isDark ? "bg-[#111111] text-white" : "bg-white text-gray-900"
+            }
           >
             {option.label}
           </option>
