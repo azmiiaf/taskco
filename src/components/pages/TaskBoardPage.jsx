@@ -304,10 +304,10 @@ export const TaskBoardPage = ({
                 className={`px-4 py-1.5 rounded-md text-xs font-bold transition-all ${
                   viewMode === "kanban"
                     ? isDark
-                      ? "bg-white text-neutral-900 border border-neutral-200"
+                      ? "bg-white text-white border border-neutral-200"
                       : "bg-neutral-900 text-white border border-neutral-900"
                     : isDark
-                      ? "text-neutral-500 hover:text-neutral-700"
+                      ? "text-white hover:text-neutral-700"
                       : "text-neutral-500 hover:text-neutral-800"
                 }`}
               >
