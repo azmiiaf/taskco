@@ -82,7 +82,7 @@ export const ConfirmModal = ({
         <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
           {title}
         </h3>
-        <p className="text-gray-500 dark:text-gray-400 leading-relaxed">
+        <p className="text-gray-600 dark:text-gray-200 leading-relaxed">
           {message}
         </p>
       </div>

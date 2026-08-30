@@ -15,21 +15,21 @@ export const Avatar = ({
 
   // Discord-style color palette for avatars
   const colorPalette = [
-    "bg-[#5865F2]", // Blurple
-    "bg-[#57F287]", // Green
-    "bg-[#FEE75C]", // Yellow
-    "bg-[#EB459E]", // Fuchsia
-    "bg-[#ED4245]", // Red
-    "bg-[#F26522]", // Orange
-    "bg-[#00D9FF]", // Cyan
-    "bg-[#9B59B6]", // Purple
+    { bg: "bg-[#5865F2]", text: "text-white" }, // Blurple
+    { bg: "bg-[#57F287]", text: "text-[#0f172a]" }, // Green
+    { bg: "bg-[#FEE75C]", text: "text-[#111827]" }, // Yellow
+    { bg: "bg-[#EB459E]", text: "text-white" }, // Fuchsia
+    { bg: "bg-[#ED4245]", text: "text-white" }, // Red
+    { bg: "bg-[#F26522]", text: "text-white" }, // Orange
+    { bg: "bg-[#00D9FF]", text: "text-[#0f172a]" }, // Cyan
+    { bg: "bg-[#9B59B6]", text: "text-white" }, // Purple
   ];
 
   // Get color based on first character of alt text
   const getColorClass = (text) => {
     // Handle null, undefined, or empty string
     if (!text || typeof text !== "string" || text.length === 0) {
-      return colorPalette[0]; // Default to first color
+      return colorPalette[0];
     }
     const charCode = text.charCodeAt(0);
     return colorPalette[charCode % colorPalette.length];
@@ -57,8 +57,8 @@ export const Avatar = ({
         ${sizeClasses[size]}
         rounded-full
         flex items-center justify-center
-        ${src ? "bg-gray-200 dark:bg-gray-700" : colorClass}
-        text-white font-bold
+        ${src ? "bg-gray-200 dark:bg-gray-700" : colorClass.bg}
+        ${src ? "text-white" : colorClass.text} font-bold
         overflow-hidden
         flex-shrink-0
         transition-transform hover:scale-105
