@@ -218,7 +218,7 @@ export const DashboardPage = ({
   ];
 
   return (
-    <div className="min-h-screen bg-[#f5f5f4] dark:bg-[#111111]">
+    <div className="min-h-screen bg-[#0b0b0b]">
       <Header
         logo={<img src={logoImg} alt="TaskCo" className="h-12 w-auto" />}
         title="TaskCo"
@@ -254,8 +254,8 @@ export const DashboardPage = ({
       <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-10 max-w-[1600px]">
         <div className="flex flex-col xl:flex-row gap-10">
           <div className="flex-1 min-w-0">
-            <div className="mb-10 p-8 sm:p-12 rounded-2xl border border-neutral-200 bg-white relative overflow-hidden">
-              <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(17,17,17,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(17,17,17,0.02)_1px,transparent_1px)] bg-[size:28px_28px]"></div>
+            <div className="mb-10 p-8 sm:p-12 rounded-2xl border border-[#2a2a2a] bg-[#f5f5f4] relative overflow-hidden">
+              <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(17,17,17,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(17,17,17,0.03)_1px,transparent_1px)] bg-[size:28px_28px]"></div>
               <div className="relative z-10">
                 <div className="flex items-center gap-3">
                   <SplitText
@@ -296,10 +296,10 @@ export const DashboardPage = ({
             {workspaces.length > 0 ? (
               <div>
                 <div className="flex items-center justify-between mb-8">
-                  <h3 className="text-2xl font-bold text-gray-900 dark:text-[#ececec]">
+                  <h3 className="text-2xl font-bold text-white">
                     Your Workspaces
                   </h3>
-                  <div className="text-sm font-medium text-gray-400 uppercase tracking-widest">
+                  <div className="text-sm font-medium text-neutral-400 uppercase tracking-widest">
                     {workspaces.length} Total
                   </div>
                 </div>

@@ -38,7 +38,7 @@ export const Header = ({
     <>
       <header
         className={`
-        bg-white/95 dark:bg-[#111111]/95 border-b border-neutral-200 dark:border-neutral-800
+        bg-[#0b0b0b] border-b border-[#1f1f1f]
         sticky top-0 z-40 backdrop-blur-sm
         ${className}
       `
@@ -59,11 +59,11 @@ export const Header = ({
 
               {title && (
                 <div className="min-w-0 max-w-[150px] sm:max-w-none flex-1">
-                  <h1 className="text-xl sm:text-3xl font-bold text-gray-900 dark:text-[#ececec] truncate leading-tight">
+                  <h1 className="text-xl sm:text-3xl font-bold text-white truncate leading-tight">
                     {title}
                   </h1>
                   {subtitle && (
-                    <p className="text-[10px] sm:text-sm text-gray-500 dark:text-[#b4b4b4] truncate hidden lg:block">
+                    <p className="text-[10px] sm:text-sm text-neutral-400 truncate hidden lg:block">
                       {subtitle}
                     </p>
                   )}
@@ -76,7 +76,7 @@ export const Header = ({
               {/* Theme Toggle */}
               <button
                 onClick={toggleTheme}
-                className="p-2 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors cursor-pointer"
+                className="p-2 rounded-lg hover:bg-[#171717] transition-colors cursor-pointer"
                 aria-label="Toggle theme"
               >
                 {theme === "light" ? (
@@ -117,7 +117,7 @@ export const Header = ({
                 onOpenChange={setIsPomodoroOpen}
                 trigger={
                   <button
-                    className={`flex items-center gap-2 p-2 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-all cursor-pointer ${isActive && !isPomodoroOpen ? "bg-neutral-100 dark:bg-neutral-900 px-3" : ""}`}
+                    className={`flex items-center gap-2 p-2 rounded-lg hover:bg-[#171717] transition-all cursor-pointer ${isActive && !isPomodoroOpen ? "bg-[#171717] px-3" : ""}`}
                     aria-label="Pomodoro Timer"
                   >
                     <svg
@@ -152,7 +152,7 @@ export const Header = ({
                 <Dropdown
                   align="right"
                   trigger={
-                    <button className="flex items-center gap-2 sm:gap-3 hover:bg-neutral-100 dark:hover:bg-neutral-900 rounded-lg px-3 sm:px-4 py-2 transition-all cursor-pointer border border-transparent hover:border-neutral-200 dark:hover:border-neutral-800">
+                    <button className="flex items-center gap-2 sm:gap-3 hover:bg-[#171717] rounded-lg px-3 sm:px-4 py-2 transition-all cursor-pointer border border-transparent hover:border-[#2a2a2a]">
                       <UserInfo user={user} size="sm" />
                       <svg
                         className="w-4 h-4 text-gray-600 dark:text-gray-300"

@@ -257,7 +257,7 @@ export const TaskBoardPage = ({
   const stats = getStats();
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#0b0b0b]">
       <Header
         logo={<img src={logoImg} alt="TaskCo" className="h-12 w-auto" />}
         title={workspace.name}
@@ -291,7 +291,7 @@ export const TaskBoardPage = ({
         actions={
           <div className="flex items-center gap-4">
             {/* View Switcher */}
-            <div className="bg-neutral-100 p-1 rounded-lg border border-neutral-200 flex items-center mr-2">
+            <div className="bg-[#171717] p-1 rounded-lg border border-[#2a2a2a] flex items-center mr-2">
               <button
                 onClick={() => setViewMode("kanban")}
                 className={`px-4 py-1.5 rounded-md text-xs font-bold transition-all ${
@@ -363,7 +363,7 @@ export const TaskBoardPage = ({
         }
       />
 
-      <main className="mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 bg-[#f5f5f4] dark:bg-[#111111] max-w-[1800px]">
+      <main className="mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 bg-[#0b0b0b] max-w-[1800px]">
         <div className="mb-8 grid grid-cols-2 lg:grid-cols-5 gap-4">
           <div className="bg-white rounded-xl p-5 border border-neutral-200">
             <div className="text-3xl font-bold text-neutral-900">

@@ -22,10 +22,10 @@ export const WorkspaceCard = ({
 
   return (
     <div
-      className={`group relative bg-white dark:bg-[#111111] rounded-xl border border-neutral-200 dark:border-neutral-800 hover:border-neutral-300 dark:hover:border-neutral-700 transition-all duration-200 cursor-pointer ${className}`}
+      className={`group relative bg-[#111111] rounded-xl border border-[#2a2a2a] hover:border-[#3a3a3a] transition-all duration-200 cursor-pointer ${className}`}
       onClick={() => onOpen(workspace)}
     >
-      <div className="h-px bg-neutral-200 dark:bg-neutral-800"></div>
+      <div className="h-px bg-[#2a2a2a]"></div>
 
       <div className="p-6">
         {/* Icon & Title with Actions */}
@@ -46,7 +46,7 @@ export const WorkspaceCard = ({
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-start justify-between gap-2">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-[#ececec] truncate group-hover:text-gray-700 dark:group-hover:text-[#ffffff] transition-colors">
+              <h3 className="text-lg font-semibold text-white truncate transition-colors">
                 {workspace.name}
               </h3>
               <div
@@ -128,7 +128,7 @@ export const WorkspaceCard = ({
               </div>
             </div>
             {workspace.description && (
-              <p className="text-sm text-gray-600 dark:text-[#b4b4b4] line-clamp-2 mt-1.5">
+              <p className="text-sm text-neutral-400 line-clamp-2 mt-1.5">
                 {workspace.description}
               </p>
             )}
@@ -137,8 +137,8 @@ export const WorkspaceCard = ({
 
         {/* Members Section */}
         {workspace.members && workspace.members.length > 0 && (
-          <div className="flex items-center justify-between py-4 border-t border-gray-100 dark:border-[#404040]">
-            <span className="text-xs font-semibold text-gray-600 dark:text-[#b4b4b4] uppercase tracking-widest">
+          <div className="flex items-center justify-between py-4 border-t border-[#2a2a2a]">
+            <span className="text-xs font-semibold text-neutral-400 uppercase tracking-widest">
               {workspace.members.length}{" "}
               {workspace.members.length === 1 ? "Member" : "Members"}
             </span>
@@ -147,10 +147,10 @@ export const WorkspaceCard = ({
         )}
 
         {/* Footer Info */}
-        <div className="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-[#404040] mt-4">
+        <div className="flex items-center justify-between pt-4 border-t border-[#2a2a2a] mt-4">
           <div className="flex items-center gap-2">
             {isOwner && (
-              <span className="px-3 py-1 bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-200 text-xs font-bold rounded-full border border-neutral-200 dark:border-neutral-800 uppercase tracking-tighter">
+              <span className="px-3 py-1 bg-[#1a1a1a] text-neutral-200 text-xs font-bold rounded-full border border-[#2a2a2a] uppercase tracking-tighter">
                 Owner
               </span>
             )}

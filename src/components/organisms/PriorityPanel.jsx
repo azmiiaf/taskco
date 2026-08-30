@@ -68,14 +68,12 @@ export const PriorityPanel = ({ tasks, onTaskClick }) => {
 
   if (rankedTasks.length === 0) {
     return (
-      <div className="bg-white dark:bg-[#303030] rounded-2xl p-6 border border-gray-100 dark:border-[#404040] shadow-sm text-center">
+      <div className="bg-[#111111] rounded-2xl p-6 border border-[#2a2a2a] text-center">
         <div className="flex justify-center mb-3">
-          <SparklesIcon className="w-10 h-10 text-blue-500" />
+          <SparklesIcon className="w-10 h-10 text-white" />
         </div>
-        <h3 className="font-bold text-gray-900 dark:text-white mb-1">
-          Semua Selesai!
-        </h3>
-        <p className="text-sm text-gray-500 dark:text-gray-400">
+        <h3 className="font-bold text-white mb-1">Semua Selesai!</h3>
+        <p className="text-sm text-neutral-400">
           Tidak ada tugas mendesak saat ini.
         </p>
       </div>
@@ -83,16 +81,15 @@ export const PriorityPanel = ({ tasks, onTaskClick }) => {
   }
 
   return (
-    <div className="flex flex-col h-full bg-white dark:bg-[#303030] rounded-2xl border border-gray-200 dark:border-[#404040] shadow-sm overflow-hidden">
-      {/* Header */}
-      <div className="p-4 sm:p-5 border-b border-gray-100 dark:border-[#404040] bg-gray-50/50 dark:bg-[#404040]/30">
+    <div className="flex flex-col h-full bg-[#111111] rounded-2xl border border-[#2a2a2a] overflow-hidden">
+      <div className="p-4 sm:p-5 border-b border-[#2a2a2a] bg-[#161616]">
         <div className="flex items-center gap-3">
-          <SparklesIcon className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+          <SparklesIcon className="w-6 h-6 text-white" />
           <div>
-            <h2 className="text-sm sm:text-base font-bold text-gray-900 dark:text-[#ececec]">
+            <h2 className="text-sm sm:text-base font-bold text-white">
               Yang Harus Dikerjakan
             </h2>
-            <p className="text-[9px] sm:text-[10px] text-gray-600 dark:text-[#b4b4b4] uppercase tracking-wider font-bold">
+            <p className="text-[9px] sm:text-[10px] text-neutral-400 uppercase tracking-wider font-bold">
               Rekomendasi Cerdas
             </p>
           </div>
@@ -118,26 +115,26 @@ export const PriorityPanel = ({ tasks, onTaskClick }) => {
                   <div
                     key={task.id}
                     onClick={() => onTaskClick(task)}
-                    className={`p-3 border rounded-xl cursor-pointer transition-all hover:shadow-md hover:-translate-y-0.5 ${badge.bgColor} dark:bg-opacity-10 ${badge.borderColor} dark:border-opacity-30`}
+                    className={`p-3 border rounded-xl cursor-pointer transition-all hover:border-neutral-500 ${badge.bgColor} border-[#e5e5e5]`}
                   >
                     <div className="flex gap-3">
-                      <div className="shrink-0 bg-blue-50 dark:bg-blue-900/30 rounded-lg w-8 h-8 flex items-center justify-center border border-blue-100 dark:border-blue-800/50 shadow-sm">
-                        <span className="text-xs font-black text-blue-600 dark:text-blue-400">
+                      <div className="shrink-0 bg-[#f5f5f4] rounded-lg w-8 h-8 flex items-center justify-center border border-[#e5e5e5]">
+                        <span className="text-xs font-black text-neutral-900">
                           #{task.vikorScore.rank}
                         </span>
                       </div>
                       <div className="flex-1 min-w-0">
-                        <h4 className="font-bold text-gray-900 dark:text-[#f3f4f6] text-sm truncate mb-0.5">
+                        <h4 className="font-bold text-neutral-900 text-sm truncate mb-0.5">
                           {task.title}
                         </h4>
                         {task.workspaceName && (
                           <div className="flex items-center gap-1 mb-1">
-                            <span className="text-[9px] font-bold text-blue-500 uppercase tracking-tighter">
+                            <span className="text-[9px] font-bold text-neutral-700 uppercase tracking-tighter">
                               {task.workspaceName}
                             </span>
                           </div>
                         )}
-                        <p className="text-[10px] text-gray-700 dark:text-[#d1d5db] mb-2 font-semibold leading-relaxed">
+                        <p className="text-[10px] text-neutral-700 mb-2 font-semibold leading-relaxed">
                           {reasoning}
                         </p>
                         <div className="flex items-center gap-2">
@@ -214,8 +211,8 @@ export const PriorityPanel = ({ tasks, onTaskClick }) => {
       </div>
 
       {/* Footer */}
-      <div className="p-3 border-t border-gray-100 dark:border-[#404040] bg-gray-50 dark:bg-[#404040]/30 text-center">
-        <p className="text-[9px] text-gray-500 dark:text-[#9ca3af] font-bold leading-tight">
+      <div className="p-3 border-t border-[#2a2a2a] bg-[#161616] text-center">
+        <p className="text-[9px] text-neutral-400 font-bold leading-tight">
           Berdasarkan perhitungan kompleksitas,
           <br />
           urgensi, dan prioritas tugas.
