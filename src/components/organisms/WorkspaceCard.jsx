@@ -22,18 +22,16 @@ export const WorkspaceCard = ({
 
   return (
     <div
-      className={`group relative bg-white dark:bg-[#303030] rounded-xl border border-gray-200 dark:border-[#404040] 
-        hover:border-gray-300 dark:hover:border-[#505050] hover:shadow-md transition-all duration-300 cursor-pointer ${className}`}
+      className={`group relative bg-white dark:bg-[#111111] rounded-xl border border-neutral-200 dark:border-neutral-800 hover:border-neutral-300 dark:hover:border-neutral-700 transition-all duration-200 cursor-pointer ${className}`}
       onClick={() => onOpen(workspace)}
     >
-      {/* Accent Line - Blue */}
-      <div className="h-1.5 bg-linear-to-r from-blue-600 to-blue-500 group-hover:from-blue-700 group-hover:to-blue-600 transition-all"></div>
+      <div className="h-px bg-neutral-200 dark:bg-neutral-800"></div>
 
       <div className="p-6">
         {/* Icon & Title with Actions */}
         <div className="flex items-start gap-4 mb-5">
           <div className="relative shrink-0">
-            <div className="w-16 h-16 bg-gray-100 dark:bg-[#404040] rounded-xl flex items-center justify-center text-blue-600 dark:text-blue-400 shadow-sm group-hover:shadow-md transition-all">
+            <div className="w-16 h-16 bg-neutral-100 dark:bg-neutral-900 rounded-xl flex items-center justify-center text-neutral-900 dark:text-neutral-100 border border-neutral-200 dark:border-neutral-800 transition-all">
               {(() => {
                 const IconComponent =
                   iconComponents[workspace.icon] || FolderIcon;
@@ -41,7 +39,7 @@ export const WorkspaceCard = ({
               })()}
             </div>
             {workspace.isPinned && (
-              <div className="absolute -top-2 -right-2 w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center shadow-sm ring-2 ring-white dark:ring-[#212121]">
+              <div className="absolute -top-2 -right-2 w-6 h-6 bg-black text-white rounded-full flex items-center justify-center ring-2 ring-white dark:ring-[#111111]">
                 <PinIcon className="w-3 h-3" />
               </div>
             )}
@@ -152,7 +150,7 @@ export const WorkspaceCard = ({
         <div className="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-[#404040] mt-4">
           <div className="flex items-center gap-2">
             {isOwner && (
-              <span className="px-3 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-xs font-bold rounded-full border border-blue-100 dark:border-blue-800 uppercase tracking-tighter">
+              <span className="px-3 py-1 bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-200 text-xs font-bold rounded-full border border-neutral-200 dark:border-neutral-800 uppercase tracking-tighter">
                 Owner
               </span>
             )}

@@ -57,10 +57,10 @@ export const Modal = ({
       {/* Modal - Modern design */}
       <div
         className={`
-          relative bg-white dark:bg-[#303030] rounded-xl shadow-lg
+          relative bg-white dark:bg-[#111111] rounded-xl
           w-full ${sizeClasses[size]}
           max-h-[90vh] overflow-hidden
-          border border-gray-200 dark:border-[#404040]
+          border border-neutral-200 dark:border-neutral-800
           animate-scale-in
           ${className}
         `

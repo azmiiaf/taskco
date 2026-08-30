@@ -43,11 +43,11 @@ export const Input = ({
             ${
               isDark
                 ? error
-                  ? "bg-gray-800/50 border-red-600 text-white placeholder-gray-500 focus:border-red-500 focus:ring-1 focus:ring-red-500 focus:outline-none"
-                  : "bg-gray-800/50 border-gray-700 text-white placeholder-gray-500 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                  ? "bg-neutral-950/80 border-red-600 text-white placeholder-neutral-500 focus:border-red-500 focus:ring-1 focus:ring-red-500 focus:outline-none"
+                  : "bg-neutral-950/80 border-neutral-700 text-white placeholder-neutral-500 focus:border-neutral-300 focus:ring-1 focus:ring-neutral-300 focus:outline-none"
                 : error
-                  ? "bg-white border-red-600 text-gray-900 placeholder-gray-400 focus:border-red-500 focus:ring-1 focus:ring-red-500 focus:outline-none"
-                  : "bg-white border-gray-200 text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                  ? "bg-white border-red-600 text-neutral-900 placeholder-neutral-400 focus:border-red-500 focus:ring-1 focus:ring-red-500 focus:outline-none"
+                  : "bg-white border-neutral-300 text-neutral-900 placeholder-neutral-400 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 focus:outline-none"
             }
             ${className}
           `

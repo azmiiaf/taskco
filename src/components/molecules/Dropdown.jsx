@@ -51,9 +51,9 @@ export const Dropdown = ({
           className={`
             absolute ${alignClasses[align]} top-full mt-2 z-50
             min-w-[220px] max-w-[calc(100vw-2rem)] sm:max-w-none
-            bg-white dark:bg-[#303030] border border-gray-200 dark:border-[#404040]
-            rounded-lg shadow-md overflow-hidden
-            animate-fade-in backdrop-blur-sm
+            bg-white dark:bg-[#111111] border border-neutral-200 dark:border-neutral-800
+            rounded-lg overflow-hidden
+            animate-fade-in
             sm:absolute
             max-sm:fixed max-sm:inset-x-4 max-sm:top-20 max-sm:mx-auto max-sm:w-fit
             ${className}
@@ -83,8 +83,8 @@ export const DropdownItem = ({ icon, children, onClick, danger = false }) => {
       onClick={onClick}
       className={`
         w-full px-4 py-3 flex items-center gap-3
-        hover:bg-gray-50 transition-colors text-left font-medium cursor-pointer
-        ${danger ? "text-red-600 hover:bg-red-50" : "text-gray-900"}
+        hover:bg-neutral-50 transition-colors text-left font-medium cursor-pointer
+        ${danger ? "text-red-600 hover:bg-red-50" : "text-neutral-900"}
       `
         .trim()
         .replace(/\s+/g, " ")}

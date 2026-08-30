@@ -218,7 +218,7 @@ export const DashboardPage = ({
   ];
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#212121]">
+    <div className="min-h-screen bg-[#f5f5f4] dark:bg-[#111111]">
       <Header
         logo={<img src={logoImg} alt="TaskCo" className="h-12 w-auto" />}
         title="TaskCo"
@@ -252,33 +252,22 @@ export const DashboardPage = ({
       />
 
       <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-10 max-w-[1600px]">
-        {/* Layout Grid: Content (Left) | Recommendations (Right) */}
         <div className="flex flex-col xl:flex-row gap-10">
           <div className="flex-1 min-w-0">
-            {/* Welcome Banner - Hero Image Background */}
-            <div
-              className="mb-10 p-8 sm:p-12 rounded-2xl shadow-lg text-white relative overflow-hidden group"
-              style={{
-                backgroundImage: "url(/hero1.png)",
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-                backgroundRepeat: "no-repeat",
-              }}
-            >
-              {/* Dark overlay for better text readability */}
-              <div className="absolute inset-0 bg-black/30 dark:bg-black/40"></div>
+            <div className="mb-10 p-8 sm:p-12 rounded-2xl border border-neutral-200 bg-white relative overflow-hidden">
+              <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(17,17,17,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(17,17,17,0.02)_1px,transparent_1px)] bg-[size:28px_28px]"></div>
               <div className="relative z-10">
                 <div className="flex items-center gap-3">
                   <SplitText
                     text={`Welcome back, ${user.name}!`}
-                    className="text-4xl font-bold text-white"
+                    className="text-4xl font-bold text-neutral-900"
                     delay={40}
                     duration={1}
                     ease="power4.out"
                     textAlign="left"
                   />
                   <svg
-                    className="w-10 h-10 text-white"
+                    className="w-10 h-10 text-neutral-900"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -292,9 +281,9 @@ export const DashboardPage = ({
                   </svg>
                 </div>
                 <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-3">
-                  <p className="text-blue-100 text-lg max-w-md">
+                  <p className="text-neutral-600 text-lg max-w-md">
                     You have{" "}
-                    <span className="font-bold text-white">
+                    <span className="font-bold text-neutral-900">
                       {workspaces.length}
                     </span>{" "}
                     workspace{workspaces.length !== 1 ? "s" : ""} active.

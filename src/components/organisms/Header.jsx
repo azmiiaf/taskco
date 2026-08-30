@@ -38,8 +38,8 @@ export const Header = ({
     <>
       <header
         className={`
-        bg-white dark:bg-[#303030] border-b border-gray-200 dark:border-[#404040]
-        sticky top-0 z-40 shadow-sm backdrop-blur-sm bg-opacity-95 dark:bg-opacity-100
+        bg-white/95 dark:bg-[#111111]/95 border-b border-neutral-200 dark:border-neutral-800
+        sticky top-0 z-40 backdrop-blur-sm
         ${className}
       `
           .trim()
@@ -76,7 +76,7 @@ export const Header = ({
               {/* Theme Toggle */}
               <button
                 onClick={toggleTheme}
-                className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-[#404040] transition-colors cursor-pointer"
+                className="p-2 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors cursor-pointer"
                 aria-label="Toggle theme"
               >
                 {theme === "light" ? (
@@ -117,7 +117,7 @@ export const Header = ({
                 onOpenChange={setIsPomodoroOpen}
                 trigger={
                   <button
-                    className={`flex items-center gap-2 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-[#404040] transition-all cursor-pointer ${isActive && !isPomodoroOpen ? "bg-blue-50 dark:bg-blue-900/20 px-3" : ""}`}
+                    className={`flex items-center gap-2 p-2 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-all cursor-pointer ${isActive && !isPomodoroOpen ? "bg-neutral-100 dark:bg-neutral-900 px-3" : ""}`}
                     aria-label="Pomodoro Timer"
                   >
                     <svg
@@ -135,7 +135,7 @@ export const Header = ({
                     </svg>
                     {isActive && !isPomodoroOpen && (
                       <span
-                        className={`font-mono text-sm font-bold transition-colors ${mode === "FOCUS" && timeLeft <= 60 ? "text-red-600 animate-pulse" : "text-blue-600 dark:text-blue-400"}`}
+                        className={`font-mono text-sm font-bold transition-colors ${mode === "FOCUS" && timeLeft <= 60 ? "text-red-600 animate-pulse" : "text-neutral-900 dark:text-neutral-100"}`}
                       >
                         {formatTime(timeLeft)}
                       </span>
@@ -152,7 +152,7 @@ export const Header = ({
                 <Dropdown
                   align="right"
                   trigger={
-                    <button className="flex items-center gap-2 sm:gap-3 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg px-3 sm:px-4 py-2 transition-all hover:shadow-sm cursor-pointer">
+                    <button className="flex items-center gap-2 sm:gap-3 hover:bg-neutral-100 dark:hover:bg-neutral-900 rounded-lg px-3 sm:px-4 py-2 transition-all cursor-pointer border border-transparent hover:border-neutral-200 dark:hover:border-neutral-800">
                       <UserInfo user={user} size="sm" />
                       <svg
                         className="w-4 h-4 text-gray-600 dark:text-gray-300"

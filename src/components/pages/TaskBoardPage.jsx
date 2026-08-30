@@ -291,23 +291,23 @@ export const TaskBoardPage = ({
         actions={
           <div className="flex items-center gap-4">
             {/* View Switcher */}
-            <div className="bg-gray-100 p-1 rounded-xl flex items-center shadow-inner mr-2">
+            <div className="bg-neutral-100 p-1 rounded-lg border border-neutral-200 flex items-center mr-2">
               <button
                 onClick={() => setViewMode("kanban")}
-                className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                className={`px-4 py-1.5 rounded-md text-xs font-bold transition-all ${
                   viewMode === "kanban"
-                    ? "bg-white text-blue-600 shadow-sm"
-                    : "text-gray-500 hover:text-gray-700"
+                    ? "bg-white text-neutral-900 border border-neutral-200"
+                    : "text-neutral-500 hover:text-neutral-700"
                 }`}
               >
                 Board
               </button>
               <button
                 onClick={() => setViewMode("gantt")}
-                className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                className={`px-4 py-1.5 rounded-md text-xs font-bold transition-all ${
                   viewMode === "gantt"
-                    ? "bg-white text-blue-600 shadow-sm"
-                    : "text-gray-500 hover:text-gray-700"
+                    ? "bg-white text-neutral-900 border border-neutral-200"
+                    : "text-neutral-500 hover:text-neutral-700"
                 }`}
               >
                 Timeline
@@ -363,42 +363,45 @@ export const TaskBoardPage = ({
         }
       />
 
-      <main className="mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 bg-white dark:bg-[#212121] max-w-[1800px]">
-        {/* Stats Bar */}
+      <main className="mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 bg-[#f5f5f4] dark:bg-[#111111] max-w-[1800px]">
         <div className="mb-8 grid grid-cols-2 lg:grid-cols-5 gap-4">
-          <div className="bg-white rounded-xl p-5 border border-gray-300 hover:shadow-lg transition-all">
-            <div className="text-3xl font-bold text-gray-900">
+          <div className="bg-white rounded-xl p-5 border border-neutral-200">
+            <div className="text-3xl font-bold text-neutral-900">
               {stats.total}
             </div>
-            <div className="text-xs text-gray-600 uppercase tracking-widest font-semibold mt-1">
+            <div className="text-[10px] text-neutral-500 uppercase tracking-[0.2em] font-semibold mt-2">
               Total Tasks
             </div>
           </div>
-          <div className="bg-white rounded-xl p-5 border border-gray-300 hover:shadow-lg transition-all">
-            <div className="text-3xl font-bold text-gray-700">{stats.todo}</div>
-            <div className="text-xs text-gray-600 uppercase tracking-widest font-semibold mt-1">
+          <div className="bg-white rounded-xl p-5 border border-neutral-200">
+            <div className="text-3xl font-bold text-neutral-700">
+              {stats.todo}
+            </div>
+            <div className="text-[10px] text-neutral-500 uppercase tracking-[0.2em] font-semibold mt-2">
               To Do
             </div>
           </div>
-          <div className="bg-white rounded-xl p-5 border border-gray-300 hover:shadow-lg transition-all">
-            <div className="text-3xl font-bold text-gray-700">
+          <div className="bg-white rounded-xl p-5 border border-neutral-200">
+            <div className="text-3xl font-bold text-neutral-700">
               {stats.inProgress}
             </div>
-            <div className="text-xs text-gray-600 uppercase tracking-widest font-semibold mt-1">
+            <div className="text-[10px] text-neutral-500 uppercase tracking-[0.2em] font-semibold mt-2">
               In Progress
             </div>
           </div>
-          <div className="bg-white rounded-xl p-5 border border-gray-300 hover:shadow-lg transition-all">
-            <div className="text-3xl font-bold text-gray-700">
+          <div className="bg-white rounded-xl p-5 border border-neutral-200">
+            <div className="text-3xl font-bold text-neutral-700">
               {stats.review}
             </div>
-            <div className="text-xs text-gray-600 uppercase tracking-widest font-semibold mt-1">
+            <div className="text-[10px] text-neutral-500 uppercase tracking-[0.2em] font-semibold mt-2">
               Review
             </div>
           </div>
-          <div className="bg-white rounded-xl p-5 border border-gray-300 hover:shadow-lg transition-all">
-            <div className="text-3xl font-bold text-gray-700">{stats.done}</div>
-            <div className="text-xs text-gray-600 uppercase tracking-widest font-semibold mt-1">
+          <div className="bg-white rounded-xl p-5 border border-neutral-200">
+            <div className="text-3xl font-bold text-neutral-700">
+              {stats.done}
+            </div>
+            <div className="text-[10px] text-neutral-500 uppercase tracking-[0.2em] font-semibold mt-2">
               Done
             </div>
           </div>
@@ -412,7 +415,7 @@ export const TaskBoardPage = ({
               return (
                 <div
                   key={column.id}
-                  className="bg-white rounded-2xl p-5 border border-gray-300 min-h-[600px] flex flex-col shadow-sm hover:shadow-md transition-all"
+                  className="bg-white rounded-2xl p-5 border border-neutral-200 min-h-[600px] flex flex-col transition-all"
                   onDragOver={handleDragOver}
                   onDrop={(e) => handleDrop(e, column.id)}
                 >
@@ -459,7 +462,7 @@ export const TaskBoardPage = ({
         {/* Mobile: Add Task Button */}
         <button
           onClick={() => setIsCreateModalOpen(true)}
-          className="md:hidden fixed bottom-6 right-6 w-14 h-14 bg-blue-600 rounded-full shadow-lg flex items-center justify-center text-white hover:bg-blue-700 transition-all z-30"
+          className="md:hidden fixed bottom-6 right-6 w-14 h-14 bg-black rounded-full flex items-center justify-center text-white hover:bg-neutral-800 transition-all z-30"
         >
           <svg
             className="w-6 h-6"

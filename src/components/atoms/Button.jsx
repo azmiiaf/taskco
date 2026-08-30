@@ -11,16 +11,17 @@ export const Button = ({
   ...props
 }) => {
   const baseClasses =
-    "font-semibold transition-all duration-200 inline-flex items-center justify-center gap-2 rounded-lg relative overflow-hidden group disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer";
+    "font-medium transition-all duration-200 inline-flex items-center justify-center gap-2 rounded-lg relative overflow-hidden group disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer border";
 
   const variantClasses = {
     primary:
-      "text-white bg-blue-600 hover:bg-blue-700 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0",
+      "text-white bg-black border-black hover:bg-neutral-800 active:bg-neutral-900",
     secondary:
-      "text-gray-900 bg-gray-100 border border-gray-200 hover:bg-gray-200 hover:border-gray-300",
-    ghost: "text-gray-900 hover:text-gray-700 bg-transparent hover:bg-gray-100",
+      "text-neutral-900 bg-white border-neutral-300 hover:bg-neutral-50 hover:border-neutral-400",
+    ghost:
+      "text-neutral-700 bg-transparent border-transparent hover:bg-neutral-100 hover:text-neutral-900",
     danger:
-      "text-white bg-red-600 hover:bg-red-700 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0",
+      "text-white bg-red-600 border-red-600 hover:bg-red-700 hover:border-red-700",
   };
 
   const sizeClasses = {

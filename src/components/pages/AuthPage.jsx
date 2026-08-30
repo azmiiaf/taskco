@@ -176,27 +176,21 @@ export const AuthPage = ({ onLogin, isRecovery, onRecoveryComplete }) => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-950 via-gray-900 to-gray-800 relative overflow-hidden">
-      {/* Animated background elements */}
+    <div className="min-h-screen flex items-center justify-center bg-[#f5f5f4] relative overflow-hidden">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-gray-700 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-pulse"></div>
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-gray-600 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-pulse delay-700"></div>
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(17,17,17,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(17,17,17,0.03)_1px,transparent_1px)] bg-[size:32px_32px]"></div>
       </div>
 
-      {/* Centered Modal Card */}
       <div className="relative z-10 w-full max-w-md mx-auto px-6">
-        {/* Loading Spinner - Top */}
         {loading && (
           <div className="flex justify-center mb-8">
-            <div className="w-12 h-12 border-4 border-gray-600 border-t-gray-300 rounded-full animate-spin"></div>
+            <div className="w-12 h-12 border-4 border-neutral-300 border-t-neutral-900 rounded-full animate-spin"></div>
           </div>
         )}
 
-        {/* Modal Card - Dark Style */}
-        <div className="bg-gray-900/80 backdrop-blur-sm rounded-3xl border border-gray-800 p-6 sm:p-12 shadow-2xl">
-          {/* Header */}
+        <div className="bg-white rounded-2xl border border-neutral-200 p-6 sm:p-10 shadow-[0_1px_0_rgba(17,17,17,0.04)]">
           <div className="text-center mb-10">
-            <h2 className="text-2xl sm:text-4xl font-bold text-white mb-3">
+            <h2 className="text-2xl sm:text-4xl font-bold text-neutral-900 mb-3">
               {isUpdateMode
                 ? "New Password"
                 : isResetMode
@@ -205,7 +199,7 @@ export const AuthPage = ({ onLogin, isRecovery, onRecoveryComplete }) => {
                     ? "Welcome Back"
                     : "Create Account"}
             </h2>
-            <p className="text-gray-400 text-xs sm:text-sm">
+            <p className="text-neutral-500 text-xs sm:text-sm">
               {isUpdateMode ? (
                 "Set a secure new password for your account."
               ) : isResetMode ? (
@@ -218,7 +212,7 @@ export const AuthPage = ({ onLogin, isRecovery, onRecoveryComplete }) => {
                       setError("");
                       setSuccess("");
                     }}
-                    className="text-white font-semibold hover:text-blue-300 transition-colors"
+                    className="text-black font-semibold hover:text-neutral-600 transition-colors"
                   >
                     Sign in
                   </button>
@@ -233,7 +227,7 @@ export const AuthPage = ({ onLogin, isRecovery, onRecoveryComplete }) => {
                       setError("");
                       setSuccess("");
                     }}
-                    className="text-white font-semibold hover:text-blue-300 transition-colors"
+                    className="text-black font-semibold hover:text-neutral-600 transition-colors"
                   >
                     Sign up
                   </button>
@@ -248,7 +242,7 @@ export const AuthPage = ({ onLogin, isRecovery, onRecoveryComplete }) => {
                       setError("");
                       setSuccess("");
                     }}
-                    className="text-white font-semibold hover:text-blue-300 transition-colors"
+                    className="text-black font-semibold hover:text-neutral-600 transition-colors"
                   >
                     Sign in
                   </button>
@@ -430,7 +424,7 @@ export const AuthPage = ({ onLogin, isRecovery, onRecoveryComplete }) => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg shadow-sm hover:shadow-md transition-all transform hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none mt-10"
+              className="w-full bg-black hover:bg-neutral-800 text-white font-medium py-3 rounded-lg transition-all disabled:opacity-60 disabled:cursor-not-allowed mt-10"
             >
               {loading
                 ? "Processing..."
@@ -446,7 +440,7 @@ export const AuthPage = ({ onLogin, isRecovery, onRecoveryComplete }) => {
         </div>
 
         {/* Footer */}
-        <div className="text-center mt-10 text-xs text-gray-500">
+        <div className="text-center mt-10 text-xs text-neutral-500">
           © 2026 TaskCo. All rights reserved
         </div>
       </div>
