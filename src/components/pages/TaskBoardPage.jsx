@@ -466,10 +466,14 @@ export const TaskBoardPage = ({
                   onDragOver={handleDragOver}
                   onDrop={(e) => handleDrop(e, column.id)}
                 >
-                  <div className="flex items-center justify-between mb-5 pb-4 border-b-2 border-gray-200">
+                  <div
+                    className={`flex items-center justify-between mb-5 pb-4 border-b-2 ${isDark ? "border-[#2a2a2a]" : "border-gray-200"}`}
+                  >
                     <div className="flex items-center gap-2.5">
                       <span className="text-3xl">{column.icon}</span>
-                      <h3 className="font-bold text-gray-900 text-lg">
+                      <h3
+                        className={`font-bold text-lg ${isDark ? "text-white" : "text-gray-900"}`}
+                      >
                         {column.title}
                       </h3>
                     </div>
@@ -489,7 +493,9 @@ export const TaskBoardPage = ({
                         />
                       ))
                     ) : (
-                      <div className="flex flex-col items-center justify-center py-12 text-gray-400">
+                      <div
+                        className={`flex flex-col items-center justify-center py-12 ${isDark ? "text-neutral-500" : "text-gray-400"}`}
+                      >
                         <div className="text-4xl mb-2 opacity-30">
                           {column.icon}
                         </div>

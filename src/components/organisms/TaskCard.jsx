@@ -1,6 +1,7 @@
 import React from "react";
-import { Card, Badge } from "../atoms";
+import { Badge } from "../atoms";
 import { MemberList } from "../molecules";
+import { useTheme } from "../../hooks/useTheme";
 
 export const TaskCard = ({
   task,
@@ -10,6 +11,9 @@ export const TaskCard = ({
   isDragging = false,
   className = "",
 }) => {
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
+
   const priorityConfig = {
     low: { color: "text-blue-600", bg: "bg-blue-50", icon: "●", label: "Low" },
     medium: {
@@ -31,8 +35,8 @@ export const TaskCard = ({
   return (
     <div
       className={`
-        group bg-white rounded-xl border border-gray-200 p-5 cursor-pointer
-        transition-all duration-300 hover:shadow-md hover:border-gray-300 hover:-translate-y-0.5
+        group rounded-xl border p-5 cursor-pointer transition-all duration-300 hover:-translate-y-0.5
+        ${isDark ? "bg-[#111111] border-[#2a2a2a] hover:border-[#3a3a3a] hover:shadow-[0_8px_24px_rgba(0,0,0,0.25)]" : "bg-white border-gray-200 hover:border-gray-300 hover:shadow-md"}
         ${isDragging ? "opacity-50 rotate-1 shadow-lg" : ""}
         ${className}
       `
@@ -43,7 +47,6 @@ export const TaskCard = ({
       onDragEnd={onDragEnd}
       onClick={() => onClick && onClick(task)}
     >
-      {/* Priority & Status */}
       <div className="flex items-start justify-between mb-3 gap-2">
         <div
           className={`flex items-center gap-1.5 px-3 py-1 rounded-lg font-medium text-sm ${priority.bg} ${priority.color}`}
@@ -54,28 +57,34 @@ export const TaskCard = ({
         <Badge variant={task.status}>{task.status.replace("-", " ")}</Badge>
       </div>
 
-      {/* Task Title */}
-      <h4 className="text-base font-semibold text-gray-900 mb-2 line-clamp-2 group-hover:text-gray-700 transition-colors">
+      <h4
+        className={`text-base font-semibold mb-2 line-clamp-2 transition-colors ${isDark ? "text-white" : "text-gray-900"}`}
+      >
         {task.title}
       </h4>
 
-      {/* Task Attribution */}
-      <div className="flex items-center gap-1.5 mb-2 -mt-1 text-[10px] text-gray-400 font-medium">
+      <div
+        className={`flex items-center gap-1.5 mb-2 -mt-1 text-[10px] font-medium ${isDark ? "text-neutral-400" : "text-gray-400"}`}
+      >
         <span>Added by</span>
-        <span className="text-gray-500">{task.creatorName || "System"}</span>
+        <span className={isDark ? "text-neutral-300" : "text-gray-500"}>
+          {task.creatorName || "System"}
+        </span>
       </div>
 
-      {/* Description */}
       {task.description && (
-        <p className="text-sm text-gray-600 line-clamp-2 mb-4">
+        <p
+          className={`text-sm line-clamp-2 mb-4 ${isDark ? "text-neutral-300" : "text-gray-600"}`}
+        >
           {task.description}
         </p>
       )}
 
-      {/* Checklist Progress & VIKOR Badge */}
       <div className="flex items-center gap-2 mb-3">
         {task.checklist && task.checklist.length > 0 && (
-          <div className="flex items-center gap-1.5 text-xs text-gray-600">
+          <div
+            className={`flex items-center gap-1.5 text-xs ${isDark ? "text-neutral-300" : "text-gray-600"}`}
+          >
             <svg
               className="w-4 h-4 text-blue-600"
               fill="none"
@@ -115,14 +124,16 @@ export const TaskCard = ({
         )}
       </div>
 
-      {/* Footer */}
-      <div className="flex items-center justify-between pt-3 border-t border-gray-100">
-        {/* Dates */}
+      <div
+        className={`flex items-center justify-between pt-3 border-t ${isDark ? "border-[#2a2a2a]" : "border-gray-100"}`}
+      >
         {(task.startDate || task.dueDate) && (
-          <div className="flex flex-col gap-1 text-gray-600">
+          <div className={isDark ? "text-neutral-300" : "text-gray-600"}>
             {task.startDate && (
               <div className="flex items-center gap-1.5">
-                <span className="text-[10px] font-bold text-gray-400 uppercase">
+                <span
+                  className={`text-[10px] font-bold uppercase ${isDark ? "text-neutral-400" : "text-gray-400"}`}
+                >
                   Start:
                 </span>
                 <span className="text-xs font-medium">
@@ -135,7 +146,9 @@ export const TaskCard = ({
             )}
             {task.dueDate && (
               <div className="flex items-center gap-1.5">
-                <span className="text-[10px] font-bold text-gray-400 uppercase">
+                <span
+                  className={`text-[10px] font-bold uppercase ${isDark ? "text-neutral-400" : "text-gray-400"}`}
+                >
                   Due:
                 </span>
                 <span className="text-xs font-medium">
@@ -149,7 +162,6 @@ export const TaskCard = ({
           </div>
         )}
 
-        {/* Assignees */}
         {task.assignees && task.assignees.length > 0 && (
           <MemberList members={task.assignees} max={3} size="sm" />
         )}
