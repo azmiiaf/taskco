@@ -68,7 +68,7 @@ export const Header = ({
                   </h1>
                   {subtitle && (
                     <p
-                      className={`text-[10px] sm:text-sm truncate hidden lg:block ${isDark ? "text-neutral-400" : "text-neutral-500"}`}
+                      className={`text-[10px] sm:text-sm truncate hidden lg:block ${isDark ? "text-neutral-400" : "text-neutral-600"}`}
                     >
                       {subtitle}
                     </p>

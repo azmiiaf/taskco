@@ -97,7 +97,7 @@ export const Modal = ({
         </div>
 
         {/* Body */}
-        <div className="p-4 sm:p-6 overflow-y-auto max-h-[calc(90vh-160px)]">
+        <div className="p-4 sm:p-6 overflow-y-auto max-h-[calc(90vh-160px)] bg-white dark:bg-[#1a1a1a]">
           {children}
         </div>
 

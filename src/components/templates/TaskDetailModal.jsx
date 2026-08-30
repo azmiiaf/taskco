@@ -245,7 +245,7 @@ export const TaskDetailModal = ({
           <div>
             <label
               className={`block text-xs font-medium mb-2 ${
-                isDark ? "text-gray-300" : "text-gray-500"
+                isDark ? "text-gray-300" : "text-gray-600"
               }`}
             >
               Status
@@ -300,7 +300,7 @@ export const TaskDetailModal = ({
           <div>
             <label
               className={`block text-xs font-medium mb-2 ${
-                isDark ? "text-gray-300" : "text-gray-500"
+                isDark ? "text-gray-300" : "text-gray-600"
               }`}
             >
               Priority
@@ -334,7 +334,7 @@ export const TaskDetailModal = ({
             <div>
               <label
                 className={`block text-xs font-medium mb-2 ${
-                  isDark ? "text-gray-300" : "text-gray-500"
+                  isDark ? "text-gray-300" : "text-gray-600"
                 }`}
               >
                 Start Date
@@ -368,7 +368,7 @@ export const TaskDetailModal = ({
             <div>
               <label
                 className={`block text-xs font-medium mb-2 ${
-                  isDark ? "text-gray-300" : "text-gray-500"
+                  isDark ? "text-gray-300" : "text-gray-600"
                 }`}
               >
                 Due Date
@@ -404,7 +404,7 @@ export const TaskDetailModal = ({
           <div className="col-span-2">
             <label
               className={`block text-xs font-medium mb-3 ${
-                isDark ? "text-gray-300" : "text-gray-500"
+                isDark ? "text-gray-300" : "text-gray-600"
               }`}
             >
               Assigned Members
@@ -468,7 +468,7 @@ export const TaskDetailModal = ({
           <div className="flex items-center justify-between mb-2">
             <label
               className={`block text-xs font-medium ${
-                isDark ? "text-gray-300" : "text-gray-500"
+                isDark ? "text-gray-300" : "text-gray-600"
               }`}
             >
               Complexity (for smart prioritization)
