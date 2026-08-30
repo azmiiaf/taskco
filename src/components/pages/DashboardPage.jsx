@@ -251,7 +251,7 @@ export const DashboardPage = ({
               </svg>
             }
           >
-            <span className="hidden sm:inline">New Workspace</span>
+            <span className="hidden text-black sm:inline">New Workspace</span>
           </Button>
         }
       />
