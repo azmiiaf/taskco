@@ -1,49 +1,51 @@
-import React from "react";
-
-export const Button = ({
+export function Button({
   children,
-  variant = "primary",
-  size = "md",
-  icon,
-  fullWidth = false,
-  className = "",
+  type = 'button',
+  variant = 'primary',
+  size = 'md',
+  onClick,
   disabled = false,
+  className = '',
+  title,
+  'aria-label': ariaLabel,
   ...props
-}) => {
-  const baseClasses =
-    "font-medium transition-all duration-200 inline-flex items-center justify-center gap-2 rounded-lg relative overflow-hidden group disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer border";
+}) {
+  const baseStyles =
+    'inline-flex items-center justify-center font-medium rounded transition-all focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)] focus:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed';
 
-  const variantClasses = {
+  const variantStyles = {
     primary:
-      "text-white bg-black border-black hover:bg-neutral-800 active:bg-neutral-900",
+      'bg-[var(--text-primary)] text-[var(--bg-surface)] hover:opacity-90 active:scale-[0.99]',
     secondary:
-      "text-neutral-900 bg-[#f2f2f2] border-[#d9d9d9] hover:bg-white hover:border-neutral-300",
+      'bg-[var(--bg-surface-subtle)] text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-subtle)]',
+    outline:
+      'border border-[var(--border-strong)] text-[var(--text-primary)] bg-transparent hover:bg-[var(--bg-surface-subtle)]',
     ghost:
-      "text-neutral-700 dark:text-neutral-100 bg-transparent border-transparent hover:bg-neutral-100 dark:hover:bg-[#2a2a2a] hover:text-neutral-900 dark:hover:text-white",
+      'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)]',
     danger:
-      "text-white bg-red-600 border-red-600 hover:bg-red-700 hover:border-red-700",
+      'bg-[var(--accent-urgent-bg)] text-[var(--accent-urgent)] border border-[var(--accent-urgent)] hover:opacity-90',
   };
 
-  const sizeClasses = {
-    sm: "px-4 py-2 text-sm",
-    md: "px-6 py-3 text-base",
-    lg: "px-8 py-4 text-lg",
+  const sizeStyles = {
+    sm: 'text-xs px-3 py-1.5 min-h-[36px] gap-1.5',
+    md: 'text-xs sm:text-sm px-4 py-2 min-h-[44px] gap-2',
+    icon: 'p-2 min-h-[36px] min-w-[36px] text-xs',
+    'icon-touch': 'p-2.5 min-h-[44px] min-w-[44px] text-sm',
   };
-
-  const classes = `
-    ${baseClasses}
-    ${variantClasses[variant] || variantClasses.primary}
-    ${sizeClasses[size] || sizeClasses.md}
-    ${fullWidth ? "w-full" : ""}
-    ${className}
-  `
-    .trim()
-    .replace(/\s+/g, " ");
 
   return (
-    <button className={classes} disabled={disabled} {...props}>
-      {icon && <span className="inline-flex items-center">{icon}</span>}
-      <span>{children}</span>
+    <button
+      type={type}
+      onClick={onClick}
+      disabled={disabled}
+      title={title}
+      aria-label={ariaLabel}
+      className={`${baseStyles} ${variantStyles[variant] || variantStyles.primary} ${
+        sizeStyles[size] || sizeStyles.md
+      } ${className}`}
+      {...props}
+    >
+      {children}
     </button>
   );
-};
+}

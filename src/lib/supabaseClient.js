@@ -5,16 +5,23 @@ const supabaseUrl =
 const supabaseAnonKey =
   import.meta.env.VITE_SUPABASE_ANON_KEY || "demo-anon-key";
 
-const isConfigured = Boolean(
-  import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY,
+export const isSupabaseConfigured = Boolean(
+  import.meta.env.VITE_SUPABASE_URL &&
+    import.meta.env.VITE_SUPABASE_ANON_KEY &&
+    !import.meta.env.VITE_SUPABASE_URL.includes("example.supabase.co")
 );
 
-if (!isConfigured) {
-  console.warn(
-    "Supabase URL or Anon Key is missing. Please add them to your .env file before using Supabase features.",
+if (!isSupabaseConfigured) {
+  console.info(
+    "Supabase belum dikonfigurasi dengan URL & Anon Key aktif. Aplikasi berjalan dalam mode lokal / tamu dengan penyimpanan localStorage.",
   );
 }
 
-export const supabase = isConfigured
-  ? createClient(supabaseUrl, supabaseAnonKey)
-  : createClient("https://example.supabase.co", "demo-anon-key");
+export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+  auth: {
+    persistSession: true,
+    autoRefreshToken: true,
+    detectSessionInUrl: true,
+    storage: typeof window !== "undefined" ? window.localStorage : undefined,
+  },
+});

@@ -1,61 +1,43 @@
-import React from "react";
-
-export const Select = ({
+export function Select({
   label,
+  id,
+  value,
+  onChange,
   options = [],
+  required = false,
   error,
-  className = "",
-  isDark = false,
+  className = '',
   ...props
-}) => {
+}) {
+  const selectId = id || (label ? `select-${label.toLowerCase().replace(/\s+/g, '-')}` : undefined);
+
   return (
-    <div className="w-full">
+    <div className="w-full space-y-1">
       {label && (
-        <label
-          className={`block text-sm font-semibold mb-2 capitalize ${
-            isDark ? "text-gray-200" : "text-gray-700"
-          }`}
-        >
-          {label}
+        <label htmlFor={selectId} className="block text-xs font-medium text-[var(--text-secondary)]">
+          {label} {required && <span className="text-[var(--accent-urgent)]">*</span>}
         </label>
       )}
+
       <select
-        className={`
-          w-full px-4 py-2.5 rounded-lg font-medium transition-all border
-          cursor-pointer
-          appearance-none
-          ${
-            isDark
-              ? "bg-[#1a1a1a] text-white border-[#2a2a2a] focus:border-blue-500 focus:ring-1 focus:ring-blue-500 placeholder:text-gray-400"
-              : "bg-white text-gray-900 border-gray-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
-          }
-          focus:outline-none
-          ${
-            error
-              ? "border-red-600 focus:border-red-500 focus:ring-red-500"
-              : ""
-          }
-          ${className}
-        `
-          .trim()
-          .replace(/\s+/g, " ")}
+        id={selectId}
+        value={value}
+        onChange={onChange}
+        required={required}
+        aria-invalid={Boolean(error)}
+        className={`w-full px-2.5 py-1.5 text-xs bg-[var(--bg-surface)] border rounded text-[var(--text-primary)] transition-colors focus:outline-none focus:border-[var(--border-strong)] focus:ring-1 focus:ring-[var(--border-strong)] ${
+          error ? 'border-[var(--accent-urgent)]' : 'border-[var(--border-subtle)]'
+        } ${className}`}
         {...props}
       >
-        {options.map((option) => (
-          <option
-            key={option.value}
-            value={option.value}
-            className={
-              isDark ? "bg-[#111111] text-white" : "bg-white text-gray-900"
-            }
-          >
-            {option.label}
+        {options.map((opt) => (
+          <option key={opt.value} value={opt.value}>
+            {opt.label}
           </option>
         ))}
       </select>
-      {error && (
-        <p className="mt-2 text-sm font-medium text-red-600">{error}</p>
-      )}
+
+      {error && <p className="text-[11px] text-[var(--accent-urgent)]">{error}</p>}
     </div>
   );
-};
+}
