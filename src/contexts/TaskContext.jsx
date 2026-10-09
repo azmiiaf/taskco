@@ -4,7 +4,7 @@ import { useAuth } from './AuthContext';
 
 const TaskContext = createContext(null);
 
-const STORAGE_KEY = 'taskco_local_tasks_v2';
+const STORAGE_KEY = 'taskco_local_tasks_v3';
 
 // Helper to format date strings YYYY-MM-DD
 export function formatDateISO(date) {
@@ -21,106 +21,6 @@ export function addDays(date, days) {
   return result;
 }
 
-// Generate realistic seed tasks centered around current date
-function getInitialSeedTasks() {
-  const today = new Date();
-  const dMinus2 = formatDateISO(addDays(today, -2));
-  const dMinus1 = formatDateISO(addDays(today, -1));
-  const d0 = formatDateISO(today);
-  const dPlus1 = formatDateISO(addDays(today, 1));
-  const dPlus2 = formatDateISO(addDays(today, 2));
-  const dPlus3 = formatDateISO(addDays(today, 3));
-  const dPlus5 = formatDateISO(addDays(today, 5));
-  const dPlus7 = formatDateISO(addDays(today, 7));
-
-  return [
-    {
-      id: 'task-101',
-      title: 'Review Supabase Auth & Session Refresh',
-      description: 'Audit session persistence and ensure token refresh behaves cleanly across multiple browser tabs.',
-      status: 'in_progress',
-      priority: 'high',
-      start_date: dMinus1,
-      due_date: dPlus1,
-      group: 'Backend',
-      created_at: new Date(Date.now() - 86400000 * 3).toISOString(),
-      updated_at: new Date().toISOString(),
-    },
-    {
-      id: 'task-102',
-      title: 'Refactor Task List into Unified Table Row Format',
-      description: 'Remove multi-column Kanban board and unify task views into accessible, sorted rows with inline status selection.',
-      status: 'in_progress',
-      priority: 'urgent',
-      start_date: dMinus2,
-      due_date: d0,
-      group: 'Frontend',
-      created_at: new Date(Date.now() - 86400000 * 2).toISOString(),
-      updated_at: new Date().toISOString(),
-    },
-    {
-      id: 'task-103',
-      title: 'Monochrome Palette & Contrast Verification',
-      description: 'Test all text tokens against WCAG AA standards in both light and dark mode.',
-      status: 'completed',
-      priority: 'medium',
-      start_date: dMinus2,
-      due_date: dMinus1,
-      group: 'Design',
-      created_at: new Date(Date.now() - 86400000 * 4).toISOString(),
-      updated_at: new Date().toISOString(),
-    },
-    {
-      id: 'task-104',
-      title: 'Implement Lightweight Timeline Schedule Chart',
-      description: 'Build horizontal date axis chart with week and month views, overdue highlights, and bottleneck alerts.',
-      status: 'in_progress',
-      priority: 'high',
-      start_date: d0,
-      due_date: dPlus3,
-      group: 'Frontend',
-      created_at: new Date(Date.now() - 86400000).toISOString(),
-      updated_at: new Date().toISOString(),
-    },
-    {
-      id: 'task-105',
-      title: 'Background-Resilient Pomodoro Focus Engine',
-      description: 'Use absolute timestamp calculation to avoid timer drift when the tab is backgrounded or suspended.',
-      status: 'not_started',
-      priority: 'medium',
-      start_date: dPlus1,
-      due_date: dPlus2,
-      group: 'Frontend',
-      created_at: new Date().toISOString(),
-      updated_at: new Date().toISOString(),
-    },
-    {
-      id: 'task-106',
-      title: 'Prepare TaskCo Project Showcase Documentation',
-      description: 'Compile core workflows, architecture decisions, and demo guidelines for the team.',
-      status: 'not_started',
-      priority: 'low',
-      start_date: dPlus2,
-      due_date: dPlus7,
-      group: 'General',
-      created_at: new Date().toISOString(),
-      updated_at: new Date().toISOString(),
-    },
-    {
-      id: 'task-107',
-      title: 'Draft API Contract for Multi-Member Workspaces',
-      description: 'Define member roles and workspace invitation payload structure.',
-      status: 'not_started',
-      priority: 'medium',
-      start_date: dPlus1,
-      due_date: dPlus5,
-      group: 'Backend',
-      created_at: new Date().toISOString(),
-      updated_at: new Date().toISOString(),
-    }
-  ];
-}
-
 export function TaskProvider({ children }) {
   const { user } = useAuth();
 
@@ -129,14 +29,14 @@ export function TaskProvider({ children }) {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) {
+        if (Array.isArray(parsed)) {
           return parsed;
         }
       }
     } catch {
       // ignore parse error
     }
-    return getInitialSeedTasks();
+    return [];
   });
 
   const [loading, setLoading] = useState(false);
@@ -170,7 +70,7 @@ export function TaskProvider({ children }) {
           return;
         }
 
-        if (isMounted && data && data.length > 0) {
+        if (isMounted && data) {
           setTasks(data);
         }
       } catch (err) {
