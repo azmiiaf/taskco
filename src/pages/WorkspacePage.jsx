@@ -257,9 +257,14 @@ export function WorkspacePage({ onOpenNewTaskModal }) {
                         </p>
                       )}
 
-                      <div className="flex items-center gap-3 text-[11px] text-[var(--text-muted)] pt-0.5">
+                      <div className="flex items-center gap-3 text-[11px] text-[var(--text-muted)] pt-0.5 flex-wrap">
                         <span>Tenggat: {task.due_date || 'Belum diatur'}</span>
                         {task.start_date && <span>• Mulai: {task.start_date}</span>}
+                        {Array.isArray(task.subtasks) && task.subtasks.length > 0 && (
+                          <span className="font-semibold text-[var(--text-secondary)] bg-[var(--bg-surface-subtle)] px-1.5 py-0.2 rounded border border-[var(--border-subtle)]">
+                            Subtask: {task.subtasks.filter((s) => s.status === 'completed').length}/{task.subtasks.length} ({Math.round((task.subtasks.filter((s) => s.status === 'completed').length / task.subtasks.length) * 100)}%)
+                          </span>
+                        )}
                       </div>
                     </div>
 

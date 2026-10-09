@@ -40,6 +40,7 @@ export function TaskProvider({ children }) {
   });
 
   const [loading, setLoading] = useState(false);
+  const [initialLoaded, setInitialLoaded] = useState(false);
   const [error, setError] = useState(null);
 
   // Sync to localStorage
@@ -51,16 +52,21 @@ export function TaskProvider({ children }) {
     }
   }, [tasks]);
 
-  // Fetch tasks from Supabase when user is authenticated
+  // Fetch tasks and subtasks from Supabase when user is authenticated
   useEffect(() => {
     let isMounted = true;
 
     async function fetchTasks() {
-      if (!isSupabaseConfigured || !user || user.isGuest) return;
+      if (!isSupabaseConfigured || !user || user.isGuest) {
+        if (isMounted) setInitialLoaded(true);
+        return;
+      }
 
       try {
-        setLoading(true);
-        const { data, error: sbError } = await supabase
+        if (!initialLoaded) {
+          setLoading(true);
+        }
+        const { data: tasksData, error: sbError } = await supabase
           .from('tasks')
           .select('*')
           .order('created_at', { ascending: false });
@@ -70,13 +76,38 @@ export function TaskProvider({ children }) {
           return;
         }
 
-        if (isMounted && data) {
-          setTasks(data);
+        // Try fetching subtasks from relational 'subtasks' table
+        try {
+          const { data: subtasksData, error: subError } = await supabase
+            .from('subtasks')
+            .select('*')
+            .order('created_at', { ascending: true });
+
+          if (!subError && subtasksData) {
+            const merged = (tasksData || []).map((t) => {
+              const relSubs = subtasksData.filter((s) => s.task_id === t.id);
+              return {
+                ...t,
+                subtasks: relSubs.length > 0 ? relSubs : (Array.isArray(t.subtasks) ? t.subtasks : []),
+              };
+            });
+            if (isMounted) setTasks(merged);
+            return;
+          }
+        } catch {
+          // Relational subtasks table optional fallback
+        }
+
+        if (isMounted && tasksData) {
+          setTasks(tasksData);
         }
       } catch (err) {
         console.warn('Supabase connect error:', err);
       } finally {
-        if (isMounted) setLoading(false);
+        if (isMounted) {
+          setLoading(false);
+          setInitialLoaded(true);
+        }
       }
     }
 
@@ -98,6 +129,7 @@ export function TaskProvider({ children }) {
       start_date: taskInput.start_date || formatDateISO(new Date()),
       due_date: taskInput.due_date || formatDateISO(addDays(new Date(), 1)),
       group: taskInput.group ? taskInput.group.trim() : 'General',
+      subtasks: taskInput.subtasks || [],
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString(),
     };
@@ -118,6 +150,7 @@ export function TaskProvider({ children }) {
             start_date: newTask.start_date,
             due_date: newTask.due_date,
             group: newTask.group,
+            subtasks: newTask.subtasks,
           }
         ]);
       } catch (err) {
@@ -145,6 +178,202 @@ export function TaskProvider({ children }) {
           .eq('id', taskId);
       } catch (err) {
         console.warn('Supabase update skipped, updated locally:', err);
+      }
+    }
+  }, [user]);
+
+  const addSubtask = useCallback(async (taskId, subtaskTitle) => {
+    if (!subtaskTitle.trim()) return;
+
+    const newSubtask = {
+      id: `sub-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+      task_id: taskId,
+      user_id: user?.id || 'guest-user-session',
+      title: subtaskTitle.trim(),
+      status: 'not_started',
+      created_at: new Date().toISOString(),
+    };
+
+    let updatedSubtasks = [];
+    let updatedParentStatus = null;
+
+    setTasks((prev) =>
+      prev.map((t) => {
+        if (t.id === taskId) {
+          const currentSubs = Array.isArray(t.subtasks) ? t.subtasks : [];
+          updatedSubtasks = [...currentSubs, newSubtask];
+          updatedParentStatus = t.status === 'completed' ? 'in_progress' : t.status;
+          return {
+            ...t,
+            subtasks: updatedSubtasks,
+            status: updatedParentStatus,
+            updated_at: new Date().toISOString(),
+          };
+        }
+        return t;
+      })
+    );
+
+    if (isSupabaseConfigured && user && !user.isGuest) {
+      try {
+        // 1. Insert into relational 'subtasks' table
+        await supabase.from('subtasks').insert([
+          {
+            id: newSubtask.id,
+            task_id: taskId,
+            user_id: user.id,
+            title: newSubtask.title,
+            status: newSubtask.status,
+          }
+        ]);
+
+        // 2. Also update parent task status
+        if (updatedParentStatus) {
+          await supabase
+            .from('tasks')
+            .update({ status: updatedParentStatus, subtasks: updatedSubtasks, updated_at: new Date().toISOString() })
+            .eq('id', taskId);
+        }
+      } catch (err) {
+        console.warn('Supabase addSubtask update skipped:', err);
+      }
+    }
+  }, [user]);
+
+  const toggleSubtaskStatus = useCallback(async (taskId, subtaskId, explicitStatus) => {
+    let updatedSubtasks = [];
+    let updatedParentStatus = null;
+    let targetSubStatus = null;
+
+    setTasks((prev) =>
+      prev.map((t) => {
+        if (t.id === taskId) {
+          const currentSubs = Array.isArray(t.subtasks) ? t.subtasks : [];
+          updatedSubtasks = currentSubs.map((sub) => {
+            if (sub.id === subtaskId) {
+              let nextStatus = explicitStatus;
+              if (!nextStatus) {
+                if (sub.status === 'completed') nextStatus = 'not_started';
+                else if (sub.status === 'not_started') nextStatus = 'in_progress';
+                else nextStatus = 'completed';
+              }
+              targetSubStatus = nextStatus;
+              return { ...sub, status: nextStatus };
+            }
+            return sub;
+          });
+
+          const totalSubs = updatedSubtasks.length;
+          const completedSubs = updatedSubtasks.filter((s) => s.status === 'completed').length;
+          if (totalSubs > 0 && completedSubs === totalSubs) {
+            updatedParentStatus = 'completed';
+          } else if (completedSubs > 0 || updatedSubtasks.some((s) => s.status === 'in_progress')) {
+            updatedParentStatus = 'in_progress';
+          } else {
+            updatedParentStatus = t.status;
+          }
+
+          return {
+            ...t,
+            subtasks: updatedSubtasks,
+            status: updatedParentStatus,
+            updated_at: new Date().toISOString(),
+          };
+        }
+        return t;
+      })
+    );
+
+    if (isSupabaseConfigured && user && !user.isGuest) {
+      try {
+        // Update relational subtasks table
+        if (targetSubStatus) {
+          await supabase
+            .from('subtasks')
+            .update({ status: targetSubStatus, updated_at: new Date().toISOString() })
+            .eq('id', subtaskId);
+        }
+
+        // Update parent task
+        await supabase
+          .from('tasks')
+          .update({
+            subtasks: updatedSubtasks,
+            status: updatedParentStatus,
+            updated_at: new Date().toISOString(),
+          })
+          .eq('id', taskId);
+      } catch (err) {
+        console.warn('Supabase toggleSubtaskStatus update skipped:', err);
+      }
+    }
+  }, [user]);
+
+  const updateSubtask = useCallback(async (taskId, subtaskId, updates) => {
+    let updatedSubtasks = [];
+
+    setTasks((prev) =>
+      prev.map((t) => {
+        if (t.id === taskId) {
+          const currentSubs = Array.isArray(t.subtasks) ? t.subtasks : [];
+          updatedSubtasks = currentSubs.map((sub) =>
+            sub.id === subtaskId ? { ...sub, ...updates } : sub
+          );
+          return {
+            ...t,
+            subtasks: updatedSubtasks,
+            updated_at: new Date().toISOString(),
+          };
+        }
+        return t;
+      })
+    );
+
+    if (isSupabaseConfigured && user && !user.isGuest) {
+      try {
+        await supabase
+          .from('subtasks')
+          .update({ ...updates, updated_at: new Date().toISOString() })
+          .eq('id', subtaskId);
+
+        await supabase
+          .from('tasks')
+          .update({ subtasks: updatedSubtasks, updated_at: new Date().toISOString() })
+          .eq('id', taskId);
+      } catch (err) {
+        console.warn('Supabase updateSubtask skipped:', err);
+      }
+    }
+  }, [user]);
+
+  const deleteSubtask = useCallback(async (taskId, subtaskId) => {
+    let updatedSubtasks = [];
+
+    setTasks((prev) =>
+      prev.map((t) => {
+        if (t.id === taskId) {
+          const currentSubs = Array.isArray(t.subtasks) ? t.subtasks : [];
+          updatedSubtasks = currentSubs.filter((sub) => sub.id !== subtaskId);
+          return {
+            ...t,
+            subtasks: updatedSubtasks,
+            updated_at: new Date().toISOString(),
+          };
+        }
+        return t;
+      })
+    );
+
+    if (isSupabaseConfigured && user && !user.isGuest) {
+      try {
+        await supabase.from('subtasks').delete().eq('id', subtaskId);
+
+        await supabase
+          .from('tasks')
+          .update({ subtasks: updatedSubtasks, updated_at: new Date().toISOString() })
+          .eq('id', taskId);
+      } catch (err) {
+        console.warn('Supabase deleteSubtask skipped:', err);
       }
     }
   }, [user]);
@@ -300,6 +529,10 @@ export function TaskProvider({ children }) {
         updateTask,
         deleteTask,
         toggleTaskStatus,
+        addSubtask,
+        toggleSubtaskStatus,
+        updateSubtask,
+        deleteSubtask,
         getTaskById,
         analytics,
       }}
