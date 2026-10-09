@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { AuthProvider } from './contexts/AuthContext';
 import { TaskProvider, useTasks } from './contexts/TaskContext';
-import { PomodoroProvider } from './contexts/PomodoroContext';
+import { PomodoroProvider, usePomodoro } from './contexts/PomodoroContext';
 import { Sidebar } from './components/common/Sidebar';
 import { Header } from './components/common/Header';
 import { WorkspacePage } from './pages/WorkspacePage';
@@ -13,6 +13,64 @@ import { TimelinePage } from './pages/TimelinePage';
 import { PomodoroPage } from './pages/PomodoroPage';
 import { AuthPage } from './pages/AuthPage';
 import { TaskModal } from './components/tasks/TaskModal';
+import { XIcon, TimerIcon } from './components/common/Icons';
+
+function PomodoroCompletionModal() {
+  const { completionNotice, clearCompletionNotice, switchMode, startTimer } = usePomodoro();
+  const navigate = useNavigate();
+
+  if (!completionNotice) return null;
+
+  const isFocusEnd = completionNotice.mode === 'focus';
+
+  const handleStartNextSession = () => {
+    const nextMode = isFocusEnd ? 'shortBreak' : 'focus';
+    switchMode(nextMode);
+    clearCompletionNotice();
+    startTimer();
+    navigate('/pomodoro');
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div className="w-full max-w-md bg-[var(--bg-surface)] border border-[var(--border-strong)] rounded-lg shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150 p-6 space-y-4 text-center">
+        <div className="w-12 h-12 mx-auto rounded-full bg-[var(--accent-progress-bg)] border border-[var(--accent-progress)] flex items-center justify-center text-[var(--accent-progress)]">
+          <TimerIcon className="w-6 h-6 animate-bounce" />
+        </div>
+
+        <div>
+          <h2 className="text-lg font-bold text-[var(--text-primary)]">
+            {completionNotice.title}
+          </h2>
+          <p className="text-xs text-[var(--text-secondary)] mt-1 leading-relaxed">
+            {completionNotice.message}
+          </p>
+        </div>
+
+        <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2">
+          <button
+            type="button"
+            onClick={handleStartNextSession}
+            className="w-full sm:w-auto px-4 py-2 text-xs font-semibold bg-[var(--text-primary)] text-[var(--bg-surface)] rounded-md hover:opacity-90 transition-opacity"
+          >
+            {isFocusEnd ? '☕ Mulai Istirahat (5 Menit)' : '🎯 Mulai Fokus Lagi (25 Menit)'}
+          </button>
+          <button
+            type="button"
+            onClick={clearCompletionNotice}
+            className="w-full sm:w-auto px-3.5 py-2 text-xs font-medium border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)] rounded-md transition-colors"
+          >
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function MainAppLayout() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -78,6 +136,9 @@ function MainAppLayout() {
         onClose={() => setIsNewTaskModalOpen(false)}
         onSave={handleCreateTask}
       />
+
+      {/* Global Pomodoro Completion Modal */}
+      <PomodoroCompletionModal />
     </div>
   );
 }

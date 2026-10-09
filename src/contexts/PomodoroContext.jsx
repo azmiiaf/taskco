@@ -152,6 +152,38 @@ export function PomodoroProvider({ children }) {
     }
   }, []);
 
+  const [completionNotice, setCompletionNotice] = useState(null);
+
+  // Play Web Audio API synthesized completion chime (3-note bell melody)
+  const playCompletionChime = useCallback(() => {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+
+      // Pleasant 3-note melody: C5 -> E5 -> G5 -> C6
+      const notes = [523.25, 659.25, 783.99, 1046.50];
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.12);
+
+        gain.gain.setValueAtTime(0.25, ctx.currentTime + idx * 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.12 + 0.45);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(ctx.currentTime + idx * 0.12);
+        osc.stop(ctx.currentTime + idx * 0.12 + 0.45);
+      });
+    } catch (err) {
+      console.warn('Audio chime error:', err);
+    }
+  }, []);
+
   const completeSession = useCallback(async () => {
     setIsRunning(false);
     setTargetEndTime(null);
@@ -187,20 +219,38 @@ export function PomodoroProvider({ children }) {
       }
     }
 
-    // Audio chime or notification
+    // 1. Play audio chime alert
+    playCompletionChime();
+
+    // 2. Set on-screen visual completion notification banner
+    setCompletionNotice({
+      mode,
+      title: mode === 'focus' ? '🎉 Sesi Fokus Selesai!' : '☕ Sesi Istirahat Selesai!',
+      message:
+        mode === 'focus'
+          ? 'Waktu fokus telah selesai. Waktunya istirahat sejenak untuk memulihkan energi.'
+          : 'Waktu istirahat telah selesai. Siap untuk memulai sesi fokus berikutnya?',
+    });
+
+    // 3. Trigger Browser Desktop Notification
     try {
-      if ('Notification' in window && Notification.permission === 'granted') {
-        new Notification('Sesi Selesai', {
-          body:
-            mode === 'focus'
-              ? 'Waktu fokus selesai. Silakan istirahat sejenak.'
-              : 'Waktu istirahat selesai. Siap untuk fokus kembali?',
-        });
+      if ('Notification' in window) {
+        if (Notification.permission === 'granted') {
+          new Notification(
+            mode === 'focus' ? '🎉 Sesi Fokus Selesai!' : '☕ Sesi Istirahat Selesai!',
+            {
+              body:
+                mode === 'focus'
+                  ? 'Waktu fokus 25 menit Anda telah selesai. Silakan istirahat sejenak.'
+                  : 'Waktu istirahat telah selesai. Siap untuk fokus kembali?',
+            }
+          );
+        }
       }
     } catch {
       // ignore
     }
-  }, [mode, settings, activeTaskId, activeTaskTitle, user]);
+  }, [mode, settings, activeTaskId, activeTaskTitle, user, playCompletionChime]);
 
   // Drift-proof timer tick loop
   useEffect(() => {
@@ -225,6 +275,10 @@ export function PomodoroProvider({ children }) {
   }, [isRunning, targetEndTime, completeSession]);
 
   const startTimer = useCallback(() => {
+    // Request notification permission if not granted yet
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission();
+    }
     const end = Date.now() + remainingSeconds * 1000;
     setTargetEndTime(end);
     setIsRunning(true);
@@ -277,6 +331,10 @@ export function PomodoroProvider({ children }) {
     Math.max(0, Math.round(((totalPlannedSeconds - remainingSeconds) / totalPlannedSeconds) * 100))
   );
 
+  const clearCompletionNotice = useCallback(() => {
+    setCompletionNotice(null);
+  }, []);
+
   return (
     <PomodoroContext.Provider
       value={{
@@ -296,6 +354,8 @@ export function PomodoroProvider({ children }) {
         selectTaskForPomodoro,
         clearActiveTask,
         history,
+        completionNotice,
+        clearCompletionNotice,
       }}
     >
       {children}
