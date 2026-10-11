@@ -77,29 +77,71 @@ export function TaskProvider({ children }) {
         }
 
         // Try fetching subtasks from relational 'subtasks' table
+        let subtasksData = [];
         try {
-          const { data: subtasksData, error: subError } = await supabase
+          const { data: subs, error: subError } = await supabase
             .from('subtasks')
             .select('*')
             .order('created_at', { ascending: true });
 
-          if (!subError && subtasksData) {
-            const merged = (tasksData || []).map((t) => {
-              const relSubs = subtasksData.filter((s) => s.task_id === t.id);
-              return {
-                ...t,
-                subtasks: relSubs.length > 0 ? relSubs : (Array.isArray(t.subtasks) ? t.subtasks : []),
-              };
-            });
-            if (isMounted) setTasks(merged);
-            return;
+          if (!subError && subs) {
+            subtasksData = subs;
           }
         } catch {
           // Relational subtasks table optional fallback
         }
 
-        if (isMounted && tasksData) {
-          setTasks(tasksData);
+        const mergedRemote = (tasksData || []).map((t) => {
+          const relSubs = subtasksData.filter((s) => s.task_id === t.id);
+          return {
+            ...t,
+            subtasks: relSubs.length > 0 ? relSubs : (Array.isArray(t.subtasks) ? t.subtasks : []),
+          };
+        });
+
+        if (isMounted) {
+          setTasks((currentTasks) => {
+            const remoteIds = new Set(mergedRemote.map((t) => String(t.id)));
+            // Keep local tasks that haven't been pushed to Supabase yet so they are never lost on refresh
+            const unsynced = currentTasks.filter((lt) => !remoteIds.has(String(lt.id)));
+
+            // Background-sync any unsynced local tasks to Supabase
+            if (unsynced.length > 0) {
+              (async () => {
+                for (const t of unsynced) {
+                  try {
+                    const taskPayload = {
+                      id: t.id,
+                      user_id: user.id,
+                      title: t.title,
+                      description: t.description || '',
+                      status: t.status || 'not_started',
+                      priority: t.priority || 'medium',
+                      start_date: t.start_date || null,
+                      due_date: t.due_date || null,
+                      group: t.group || 'General',
+                    };
+                    await supabase.from('tasks').upsert([taskPayload]);
+
+                    if (Array.isArray(t.subtasks) && t.subtasks.length > 0) {
+                      const subsPayload = t.subtasks.map((s) => ({
+                        id: s.id || `sub-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+                        task_id: t.id,
+                        user_id: user.id,
+                        title: s.title,
+                        status: s.status || 'not_started',
+                      }));
+                      await supabase.from('subtasks').upsert(subsPayload);
+                    }
+                  } catch (syncErr) {
+                    console.warn('Sync fallback error:', syncErr);
+                  }
+                }
+              })();
+            }
+
+            return [...unsynced, ...mergedRemote];
+          });
         }
       } catch (err) {
         console.warn('Supabase connect error:', err);
@@ -139,20 +181,34 @@ export function TaskProvider({ children }) {
     // Try Supabase insert if logged in
     if (isSupabaseConfigured && user && !user.isGuest) {
       try {
-        await supabase.from('tasks').insert([
-          {
-            id: newTask.id,
+        const taskPayload = {
+          id: newTask.id,
+          user_id: user.id,
+          title: newTask.title,
+          description: newTask.description || '',
+          status: newTask.status,
+          priority: newTask.priority,
+          start_date: newTask.start_date || null,
+          due_date: newTask.due_date || null,
+          group: newTask.group || 'General',
+        };
+
+        const { error: insertError } = await supabase.from('tasks').insert([taskPayload]);
+        if (insertError) {
+          console.error('Supabase task insert error:', insertError.message, insertError);
+        } else if (Array.isArray(newTask.subtasks) && newTask.subtasks.length > 0) {
+          const subtasksPayload = newTask.subtasks.map((st) => ({
+            id: st.id || `sub-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+            task_id: newTask.id,
             user_id: user.id,
-            title: newTask.title,
-            description: newTask.description,
-            status: newTask.status,
-            priority: newTask.priority,
-            start_date: newTask.start_date,
-            due_date: newTask.due_date,
-            group: newTask.group,
-            subtasks: newTask.subtasks,
+            title: st.title,
+            status: st.status || 'not_started',
+          }));
+          const { error: subErr } = await supabase.from('subtasks').insert(subtasksPayload);
+          if (subErr) {
+            console.error('Supabase subtasks insert error:', subErr.message, subErr);
           }
-        ]);
+        }
       } catch (err) {
         console.warn('Supabase insert skipped, saved locally:', err);
       }
@@ -172,10 +228,18 @@ export function TaskProvider({ children }) {
 
     if (isSupabaseConfigured && user && !user.isGuest) {
       try {
-        await supabase
+        const { subtasks: _, ...cleanUpdates } = updates;
+        if (cleanUpdates.start_date === '') cleanUpdates.start_date = null;
+        if (cleanUpdates.due_date === '') cleanUpdates.due_date = null;
+
+        const { error: updateErr } = await supabase
           .from('tasks')
-          .update({ ...updates, updated_at: new Date().toISOString() })
+          .update({ ...cleanUpdates, updated_at: new Date().toISOString() })
           .eq('id', taskId);
+
+        if (updateErr) {
+          console.error('Supabase update task error:', updateErr.message, updateErr);
+        }
       } catch (err) {
         console.warn('Supabase update skipped, updated locally:', err);
       }
@@ -231,7 +295,7 @@ export function TaskProvider({ children }) {
         if (updatedParentStatus) {
           await supabase
             .from('tasks')
-            .update({ status: updatedParentStatus, subtasks: updatedSubtasks, updated_at: new Date().toISOString() })
+            .update({ status: updatedParentStatus, updated_at: new Date().toISOString() })
             .eq('id', taskId);
         }
       } catch (err) {
@@ -295,14 +359,15 @@ export function TaskProvider({ children }) {
         }
 
         // Update parent task
-        await supabase
-          .from('tasks')
-          .update({
-            subtasks: updatedSubtasks,
-            status: updatedParentStatus,
-            updated_at: new Date().toISOString(),
-          })
-          .eq('id', taskId);
+        if (updatedParentStatus) {
+          await supabase
+            .from('tasks')
+            .update({
+              status: updatedParentStatus,
+              updated_at: new Date().toISOString(),
+            })
+            .eq('id', taskId);
+        }
       } catch (err) {
         console.warn('Supabase toggleSubtaskStatus update skipped:', err);
       }
@@ -338,7 +403,7 @@ export function TaskProvider({ children }) {
 
         await supabase
           .from('tasks')
-          .update({ subtasks: updatedSubtasks, updated_at: new Date().toISOString() })
+          .update({ updated_at: new Date().toISOString() })
           .eq('id', taskId);
       } catch (err) {
         console.warn('Supabase updateSubtask skipped:', err);
@@ -370,7 +435,7 @@ export function TaskProvider({ children }) {
 
         await supabase
           .from('tasks')
-          .update({ subtasks: updatedSubtasks, updated_at: new Date().toISOString() })
+          .update({ updated_at: new Date().toISOString() })
           .eq('id', taskId);
       } catch (err) {
         console.warn('Supabase deleteSubtask skipped:', err);
